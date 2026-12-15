@@ -6,21 +6,22 @@
   <title>العرض التقديمي: الإنسان بين الشهوة والعقل — جامعة المغتربين | جمال محمد يس (برنجي)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-pure: #ffffff;
-      --bg-paper: #fafbfd;
-      --bg-tint: #f1f6fd;
-      --ink-primary: #0b192e;
-      --ink-secondary: #485b78;
-      --blue-royal: #0a4699;
-      --blue-vivid: #1565d8;
-      --blue-azure: #2579eb;
-      --blue-deep: #062b5e;
-      --blue-mist: rgba(21, 101, 216, 0.08);
-      --line-light: #dfe7f3;
-      --line-blue: rgba(10, 70, 153, 0.24);
+      --bg-paper: #f9fbff;
+      --bg-tint: #eef5ff;
+      --bg-azure-soft: #e2efff;
+      --ink-primary: #091629;
+      --ink-secondary: #435775;
+      --blue-royal: #084298;
+      --blue-vivid: #1363df;
+      --blue-azure: #257cf5;
+      --blue-deep: #052656;
+      --blue-mist: rgba(19, 99, 223, 0.08);
+      --line-light: #dce6f4;
+      --line-blue: rgba(8, 66, 152, 0.24);
       --slide-scale: 1;
     }
 
@@ -42,18 +43,22 @@
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(21, 101, 216, 0.05) 0%, transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(10, 70, 153, 0.04) 0%, transparent 36%);
+        linear-gradient(to right, rgba(19, 99, 223, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 99, 223, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 14% 10%, rgba(19, 99, 223, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(8, 66, 152, 0.05) 0%, transparent 38%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
     }
 
+    /* مقدمة غير مثبتة تتحرك طبيعياً مع الصفحة */
     .topbar {
       position: static;
-      background: var(--bg-pure);
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--line-light);
-      padding: 16px 22px 18px;
+      padding: 18px 24px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
     }
 
     .invocation-stack {
@@ -62,13 +67,24 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--line-blue);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-light);
+      position: relative;
+    }
+
+    .invocation-stack::after {
+      content: "✦";
+      position: absolute;
+      bottom: -10px;
+      background: var(--bg-pure);
+      color: var(--blue-vivid);
+      padding: 0 10px;
+      font-size: 0.78rem;
     }
 
     .basmala-top {
       font-family: 'Amiri', serif;
-      font-size: 1.55rem;
+      font-size: 1.62rem;
       font-weight: 700;
       color: var(--blue-vivid);
       line-height: 1.45;
@@ -76,10 +92,10 @@
 
     .uni-top {
       font-family: 'Amiri', serif;
-      font-size: 1.18rem;
+      font-size: 1.22rem;
       font-weight: 700;
       color: var(--blue-deep);
-      letter-spacing: 0.2px;
+      letter-spacing: 0.25px;
     }
 
     .topbar-main {
@@ -88,6 +104,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      padding-top: 4px;
     }
 
     .brand-group {
@@ -98,15 +115,16 @@
 
     .brand-title {
       font-family: 'Amiri', serif;
-      font-size: 1.45rem;
+      font-size: 1.52rem;
       font-weight: 700;
       color: var(--blue-deep);
       letter-spacing: -0.2px;
     }
 
     .brand-meta {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--ink-secondary);
+      font-weight: 500;
     }
 
     .controls-row {
@@ -120,7 +138,7 @@
       display: inline-flex;
       background: var(--bg-paper);
       padding: 3px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--line-light);
       gap: 3px;
     }
@@ -130,28 +148,35 @@
       border: 1px solid var(--line-light);
       background: var(--bg-pure);
       color: var(--ink-primary);
-      padding: 6px 13px;
-      border-radius: 8px;
+      padding: 7px 14px;
+      border-radius: 9px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      transition: all 0.18s ease;
+      gap: 6px;
+      transition: all 0.2s ease;
     }
 
     .btn:hover, .btn-link:hover {
       border-color: var(--blue-vivid);
       color: var(--blue-royal);
       background: var(--bg-tint);
+      transform: translateY(-1px);
     }
 
-    .btn.active {
+    .btn-primary-nav {
       background: linear-gradient(135deg, var(--blue-royal), var(--blue-vivid));
       color: #ffffff;
       border-color: var(--blue-royal);
-      box-shadow: 0 4px 12px rgba(21, 101, 216, 0.22);
+      box-shadow: 0 6px 16px rgba(19, 99, 223, 0.22);
+    }
+
+    .btn-primary-nav:hover {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-royal));
     }
 
     .btn-ghost {
@@ -161,14 +186,15 @@
       font-weight: 700;
     }
 
+    /* منصة العرض التفاعلي بكامل المساحة */
     .slides-stage {
       display: flex;
       flex-direction: column;
       width: 100%;
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 18px 16px 34px;
-      gap: 12px;
+      padding: 20px 16px 36px;
+      gap: 13px;
       min-height: calc(100vh - 120px);
     }
 
@@ -177,23 +203,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       font-size: 0.82rem;
       color: var(--ink-secondary);
       padding: 0 2px;
     }
 
     .stage-pill {
-      color: var(--blue-royal);
-      font-weight: 700;
-      background: var(--blue-mist);
+      color: var(--blue-deep);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--bg-tint), var(--bg-azure-soft));
       border: 1px solid var(--line-blue);
-      padding: 3px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
     }
 
     .progress-bar {
       width: 100%;
-      height: 4px;
+      height: 5px;
       background: var(--line-light);
       border-radius: 999px;
       overflow: hidden;
@@ -203,9 +231,10 @@
       height: 100%;
       width: 10%;
       background: linear-gradient(90deg, var(--blue-deep), var(--blue-vivid), var(--blue-azure));
-      transition: width 0.28s ease;
+      transition: width 0.3s ease;
     }
 
+    /* البطاقة الرئيسية المعمارية */
     .rect-card {
       flex: 1 1 auto;
       width: 100%;
@@ -213,18 +242,30 @@
       overflow-y: auto;
       background: var(--bg-pure);
       border: 1px solid var(--line-blue);
-      border-right: 5px solid var(--blue-royal);
-      border-top: 3px solid var(--blue-vivid);
-      border-radius: 16px;
-      padding: 24px 26px;
+      border-right: 6px solid var(--blue-royal);
+      border-top: 4px solid var(--blue-vivid);
+      border-radius: 18px;
+      padding: 26px 28px;
       box-shadow:
-        0 18px 38px rgba(6, 43, 94, 0.08),
-        inset 0 0 0 1px rgba(21, 101, 216, 0.05);
+        0 20px 44px rgba(5, 38, 86, 0.08),
+        0 2px 8px rgba(19, 99, 223, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      font-size: calc(0.96rem * var(--slide-scale));
+      gap: 18px;
+      font-size: calc(0.98rem * var(--slide-scale));
+      animation: slideFadeIn 0.28s ease;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0.45;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .card-top-meta {
@@ -232,6 +273,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .card-kicker {
@@ -242,30 +284,31 @@
     }
 
     .card-code {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--blue-royal);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--blue-deep);
       background: var(--bg-tint);
       padding: 3px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line-light);
+      border-radius: 7px;
+      border: 1px solid var(--line-blue);
     }
 
     .card-heading {
       font-family: 'Amiri', serif;
-      font-size: calc(1.6rem * var(--slide-scale));
+      font-size: calc(1.72rem * var(--slide-scale));
       font-weight: 700;
       color: var(--blue-deep);
       line-height: 1.35;
-      padding-bottom: 10px;
-      margin-top: 4px;
+      padding-bottom: 11px;
+      margin-top: 6px;
       border-bottom: 1px solid var(--line-light);
     }
 
     .card-sub {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink-secondary);
-      margin-top: 6px;
+      margin-top: 7px;
+      font-weight: 500;
     }
 
     .card-content {
@@ -273,46 +316,48 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 12px;
+      gap: 13px;
     }
 
     .card-text {
-      line-height: 1.72;
+      line-height: 1.76;
       color: var(--ink-primary);
     }
 
     .note-strip {
       font-family: 'Amiri', serif;
-      font-size: calc(1.12rem * var(--slide-scale));
-      background: var(--bg-tint);
+      font-size: calc(1.16rem * var(--slide-scale));
+      background: linear-gradient(135deg, var(--bg-tint), #f6faff);
       border-right: 4px solid var(--blue-vivid);
-      padding: 12px 16px;
-      border-radius: 10px;
+      padding: 13px 17px;
+      border-radius: 11px;
       color: var(--blue-deep);
-      line-height: 1.65;
+      line-height: 1.68;
+      box-shadow: inset 0 0 0 1px rgba(19, 99, 223, 0.08);
     }
 
     .note-source {
       display: block;
       font-family: 'Tajawal', sans-serif;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--blue-royal);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .rect-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .rect-row {
       background: var(--bg-paper);
       border: 1px solid var(--line-light);
+      border-right: 3px solid var(--blue-azure);
       border-radius: 11px;
-      padding: 11px 14px;
-      line-height: 1.58;
+      padding: 11px 15px;
+      line-height: 1.6;
     }
 
     .rect-row strong {
@@ -322,35 +367,36 @@
     .interactive-box {
       background: var(--bg-paper);
       border: 1px solid var(--line-blue);
-      border-radius: 12px;
-      padding: 13px 15px;
+      border-radius: 13px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .interactive-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .interactive-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--blue-royal);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--blue-deep);
     }
 
     .interactive-answer {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--blue-deep);
       background: var(--bg-tint);
-      border-radius: 8px;
-      padding: 9px 12px;
-      border-right: 3px solid var(--blue-azure);
+      border-radius: 9px;
+      padding: 10px 13px;
+      border-right: 3px solid var(--blue-vivid);
       display: none;
+      line-height: 1.65;
     }
 
     .interactive-answer.show {
@@ -362,7 +408,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       padding-top: 4px;
     }
 
@@ -378,14 +424,14 @@
       height: 9px;
       border-radius: 999px;
       border: none;
-      background: #cbd7ea;
+      background: #c7d5eb;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .dot.active {
       width: 24px;
-      background: var(--blue-vivid);
+      background: linear-gradient(90deg, var(--blue-royal), var(--blue-vivid));
     }
 
     @media (max-width: 900px) {
@@ -394,7 +440,7 @@
       }
       .rect-card {
         min-height: 460px;
-        padding: 18px 16px;
+        padding: 19px 16px;
       }
     }
   </style>
@@ -413,7 +459,7 @@
       </div>
 
       <div class="controls-row">
-        <a class="btn-link" href="academic.html">صفحة النص الأكاديمي والفهرس</a>
+        <a class="btn-link btn-primary-nav" href="academic.html">النص الأكاديمي والفهرس</a>
         <div class="seg-group">
           <button class="btn" type="button" onclick="changeFont(-0.08)">خط -</button>
           <button class="btn" type="button" onclick="changeFont(0.08)">خط +</button>
@@ -436,7 +482,7 @@
     <div class="stage-footer">
       <button class="btn" type="button" onclick="prevSlide()">السابق</button>
       <div id="dotsWrap" class="dots-wrap"></div>
-      <button class="btn" type="button" onclick="nextSlide()">التالي</button>
+      <button class="btn btn-primary-nav" type="button" onclick="nextSlide()">التالي</button>
     </div>
   </section>
 
