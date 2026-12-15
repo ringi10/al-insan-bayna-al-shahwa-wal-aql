@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النص الأكاديمي: الإنسان بين الشهوة والعقل — جامعة المغتربين | جمال محمد يس (برنجي)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pure: #ffffff;
+      --bg-paper: #fafbfd;
+      --bg-tint: #f1f6fd;
+      --ink-primary: #0b192e;
+      --ink-secondary: #485b78;
+      --blue-royal: #0a4699;
+      --blue-vivid: #1565d8;
+      --blue-deep: #062b5e;
+      --line-light: #dfe7f3;
+      --line-blue: rgba(10, 70, 153, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-pure);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: static;
+      background: var(--bg-pure);
+      border-bottom: 1px solid var(--line-light);
+      padding: 16px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .invocation-stack {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line-blue);
+    }
+
+    .basmala-top {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--blue-vivid);
+      line-height: 1.45;
+    }
+
+    .uni-top {
+      font-family: 'Amiri', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+
+    .brand-meta {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn, .btn-link {
+      font-family: 'Tajawal', sans-serif;
+      border: 1px solid var(--line-light);
+      background: var(--bg-pure);
+      color: var(--ink-primary);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover, .btn-link:hover {
+      border-color: var(--blue-vivid);
+      color: var(--blue-royal);
+      background: var(--bg-tint);
+    }
+
+    .academic-layout {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 18px 68px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .index-panel {
+      position: static;
+      background: var(--bg-pure);
+      border: 1px solid var(--line-blue);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(11, 25, 46, 0.04);
+    }
+
+    .index-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .index-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .index-links a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+      padding: 6px 9px;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .index-links a:hover {
+      background: var(--bg-tint);
+      color: var(--blue-royal);
+      font-weight: 600;
+    }
+
+    .paper-sheet {
+      background: var(--bg-pure);
+      border: 1px solid var(--line-blue);
+      border-top: 4px solid var(--blue-royal);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 14px 34px rgba(11, 25, 46, 0.05);
+    }
+
+    .paper-head {
+      text-align: center;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .basmala {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue-vivid);
+      margin-bottom: 4px;
+    }
+
+    .uni-subhead {
+      font-family: 'Amiri', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+      margin-bottom: 8px;
+    }
+
+    .paper-title {
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      line-height: 1.3;
+    }
+
+    .paper-subtitle {
+      color: var(--ink-secondary);
+      margin-top: 6px;
+      font-size: 0.98rem;
+    }
+
+    .author-tag {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--bg-tint);
+      color: var(--blue-royal);
+      border: 1px solid var(--line-blue);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .sec-block {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .sec-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .sec-h2 {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 10px;
+    }
+
+    .sec-block p {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+    }
+
+    .note-strip {
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      background: var(--bg-tint);
+      border-right: 3px solid var(--blue-vivid);
+      padding: 9px 13px;
+      border-radius: 9px;
+      color: var(--blue-deep);
+      line-height: 1.58;
+      margin: 10px 0;
+    }
+
+    .note-source {
+      display: block;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+      margin-top: 3px;
+    }
+
+    .tri-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .tri-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .tri-card h3 {
+      color: var(--blue-royal);
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .table-box {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--line-light);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-tint);
+      color: var(--blue-deep);
+      font-weight: 700;
+    }
+
+    .q-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .q-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-light);
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .q-item.selected {
+      background: var(--bg-tint);
+      border-color: var(--blue-vivid);
+      color: var(--blue-deep);
+      font-weight: 600;
+    }
+
+    .ref-ordered {
+      padding-right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .academic-layout {
+        grid-template-columns: 1fr;
+      }
+      .index-panel {
+        position: static;
+      }
+    }
+
+    @media print {
+      .topbar, .index-panel {
+        display: none !important;
+      }
+      .academic-layout {
+        display: block !important;
+        padding: 0;
+      }
+      .paper-sheet {
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="invocation-stack">
+      <div class="basmala-top">بسم الله الرحمن الرحيم</div>
+      <div class="uni-top">جامعة المغتربين</div>
+    </div>
+
+    <div class="topbar-main">
+      <div>
+        <div class="brand-title">النص الأكاديمي: الإنسان بين الشهوة والعقل</div>
+        <div class="brand-meta">إعداد الطالب: جمال محمد يس (برنجي) — مادة الثقافة الإسلامية | جامعة المغتربين</div>
+      </div>
+
+      <div class="controls-row">
+        <a class="btn-link" href="index.html">العودة إلى العرض التقديمي</a>
+        <button class="btn" type="button" onclick="window.print()">طباعة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="academic-layout">
+    <aside class="index-panel">
+      <div class="index-title">فهرس المحاضرة</div>
+      <ul class="index-links">
+        <li><a href="#s1">أولاً: المقدمة – من هو الإنسان؟</a></li>
+        <li><a href="#s2">ثانياً: الشهوة – هل الرغبة عيب؟</a></li>
+        <li><a href="#s3">ثالثاً: العقل – المعرفة والإرادة</a></li>
+        <li><a href="#s4">رابعاً: أحوال النفس في القرآن</a></li>
+        <li><a href="#s5">خامساً: الحرية – هل أنت فعلاً حر؟</a></li>
+        <li><a href="#s6">مقارنات تحليلية منظمة</a></li>
+        <li><a href="#s7">سادساً: علاج الصراع الداخلي</a></li>
+        <li><a href="#s8">سابعاً: الخاتمة – المعركة الحقيقية</a></li>
+        <li><a href="#s9">أسئلة النقاش مع الطلاب</a></li>
+        <li><a href="#s10">المراجع العلمية</a></li>
+      </ul>
+    </aside>
+
+    <div class="paper-sheet">
+      <div class="paper-head">
+        <div class="basmala">بسم الله الرحمن الرحيم</div>
+        <div class="uni-subhead">جامعة المغتربين</div>
+        <h1 class="paper-title">الإنسان بين الشهوة والعقل</h1>
+        <p class="paper-subtitle">معركة الإنسان مع نفسه: بين الرغبة والضمير والإرادة — محاضرة في مادة الثقافة الإسلامية</p>
+        <div class="author-tag">إعداد الطالب: جمال محمد يس (برنجي)</div>
+      </div>
+
+      <section id="s1" class="sec-block">
+        <h2 class="sec-h2">أولاً: المقدمة – من هو الإنسان؟</h2>
+        <p>السلام عليكم ورحمة الله تعالى وبركاته. أسعد الله أوقاتكم بكل خير.</p>
+        <p>أيها الحضور الكريم، يبدأ هذا الموضوع بسؤال جوهري: <strong>لماذا يقدم الإنسان أحياناً على سلوك يدرك أنه غير صائب؟</strong></p>
+        <p>لماذا تتكرر بعض الأنماط السلوكية رغم وضوح آثارها، ولماذا تتعثر بعض قرارات التغيير أمام العادات الراسخة؟</p>
+        <p>الإنسان ليس مجرد عقل مفكر ولا جسد يحمل رغبات فقط؛ بل هو بناء متكامل يضم <strong>عقلاً يميّز</strong>، و<strong>نفساً ترغب</strong>، و<strong>ضميراً يراجع</strong>، و<strong>إرادة تحدد المسار</strong>. ومن هنا تتشكل مجاهدة الإنسان لذاته.</p>
+      </section>
+
+      <section id="s2" class="sec-block">
+        <h2 class="sec-h2">ثانياً: الشهوة – هل الرغبة عيب في الإنسان؟</h2>
+        <p>الميل الفطري في أصله ليس نقصاً ولا مذمة في ذاته؛ فالإنسان بطبيعته يميل إلى المال والراحة والطعام والقبول الاجتماعي ضمن فطرته.</p>
+        <p>غير أن الإشكال يظهر عندما تتحول الرغبة من دافع منضبط إلى قيد يستبد بصاحبه ويعطل حسن تقديره.</p>
+        <div class="note-strip">
+          إشارة قرآنية إلى ميل النفوس للمحاب الدنيوية وتفاوت الناس في ضبطها وتوجيهها
+          <span class="note-source">[سورة آل عمران — محور الشهوات والزينة]</span>
+        </div>
+        <p>تبرز هذه الدلالة أن المنهج الإسلامي لا يقوم على إلغاء الفطرة الإنسانية، بل على <strong>تهذيبها وضبطها وتوجيهها</strong> في مسارها الصحيح.</p>
+      </section>
+
+      <section id="s3" class="sec-block">
+        <h2 class="sec-h2">ثالثاً: العقل – لماذا لا نفعل دائماً ما نعرف أنه صحيح؟</h2>
+        <p>العقل هو الأداة المميزة للإنسان التي تعينه على التمييز بين الصواب والخطأ واستشراف مآلات الأفعال.</p>
+        <p>ومع ذلك قد يدرك الدارس أثر التسويف على تحصيله ويؤجل العمل، أو يدرك أثر الغضب على علاقاته ولا يملك ضبط انفعاله في لحظته.</p>
+        <p>هنا يتضح الفرق بين أن <strong>تدرك الصواب</strong>، وبين أن <strong>تقتنع به عملياً</strong>، وبين أن <strong>تملك الإرادة المنفذة</strong>. فالإدراك يوضح الطريق، بينما الإرادة هي التي تثبت الخطى وتحوّل الفكرة إلى سلوك مستمر.</p>
+      </section>
+
+      <section id="s4" class="sec-block">
+        <h2 class="sec-h2">رابعاً: أحوال النفس الإنسانية في القرآن الكريم</h2>
+        <p>يعرض الخطاب القرآني أحوال النفس الإنسانية في سياق تربوي يهدف إلى التزكية والارتقاء، ومن أبرز أوصافها:</p>
+        <div class="tri-cards">
+          <div class="tri-card">
+            <h3>1. النفس الأمارة بالسوء</h3>
+            <div class="note-strip">
+              حالة الاندفاع خلف الهوى والرغبة العاجلة
+              <span class="note-source">[سورة يوسف — وصف النفس الأمارة]</span>
+            </div>
+            <p>تميل بصاحبها إلى تلبية الرغبات الفورية دون اعتبار للضوابط الشرعية أو العواقب بعيدة المدى.</p>
+          </div>
+
+          <div class="tri-card">
+            <h3>2. النفس اللوامة</h3>
+            <div class="note-strip">
+              يقظة الضمير ومراجعة النفس بعد الزلل
+              <span class="note-source">[سورة القيامة — القسم بالنفس اللوامة]</span>
+            </div>
+            <p>تستيقظ بعد التقصير أو الخطأ فتعاتب صاحبها وتستحثه على الاعتراف والعودة إلى الصواب.</p>
+          </div>
+
+          <div class="tri-card">
+            <h3>3. النفس المطمئنة</h3>
+            <div class="note-strip">
+              مقام الطمأنينة والسكينة والرضا بالله
+              <span class="note-source">[سورة الفجر — وصف النفس المطمئنة]</span>
+            </div>
+            <p>تبلغ حالة من الاستقرار الداخلي والطمأنينة الإيمانية والرضا عن الله ورضاه عنها.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s5" class="sec-block">
+        <h2 class="sec-h2">خامساً: الحرية – هل أنت فعلاً حر؟</h2>
+        <p>هل يُعدّ من ينقاد وراء كل رغبة طارئة حراً بالفعل؟ تأمل حال من يقع تحت ضغط عادة ضارة أو انفعال حاد يعجز عن كبحه.</p>
+        <div class="note-strip">
+          تنبيه قرآني على خطورة جعل الهوى حاكماً على الإنسان بدل الهدى والبرهان
+          <span class="note-source">[سورة الجاثية — محور اتباع الهوى]</span>
+        </div>
+        <p>عندما يصبح الهوى هو المرجع الأول لقرارات الإنسان يصبح أسيراً لهواه. <strong>الحرية الحقيقية</strong> تكمن في امتلاك القدرة على الاختيار الواعي وضبط الذات، لا في مجرد الاستجابة لكل رغبة.</p>
+      </section>
+
+      <section id="s6" class="sec-block">
+        <h2 class="sec-h2">مقارنات تحليلية منظمة</h2>
+        <p><strong>1. مقارنة بين أحوال النفس الثلاثة في القرآن الكريم:</strong></p>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>وصف النفس</th>
+                <th>الموضع القرآني</th>
+                <th>الخصائص الأساسية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>النفس الأمارة بالسوء</strong></td>
+                <td>سورة يوسف</td>
+                <td>اندفاع خلف الرغبة والهوى وتغليب العاجل على الضابط والعاقبة.</td>
+              </tr>
+              <tr>
+                <td><strong>النفس اللوامة</strong></td>
+                <td>سورة القيامة</td>
+                <td>يقظة الضمير، والشعور بالندم، ومراجعة النفس وتأنيبها على الخطأ.</td>
+              </tr>
+              <tr>
+                <td><strong>النفس المطمئنة</strong></td>
+                <td>سورة الفجر</td>
+                <td>سكينة القلب، والرضا بالله، وثبات الإيمان وحسن المآل.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 16px;"><strong>2. مقارنة بين المعرفة والإرادة، والحرية الحقيقية والانقياد للهوى:</strong></p>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>المقارنة</th>
+                <th>الطرف الأول</th>
+                <th>الطرف الثاني</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>المعرفة مقابل الإرادة</strong></td>
+                <td><strong>المعرفة:</strong> إدراك الحق وتمييز الصواب ومعرفة الطريق.</td>
+                <td><strong>الإرادة:</strong> القدرة العملية على التنفيذ والثبات ومقاومة التسويف.</td>
+              </tr>
+              <tr>
+                <td><strong>الحرية مقابل الهوى</strong></td>
+                <td><strong>الحرية الحقيقية:</strong> حرية الاختيار وضبط الذات بقيم راسخة.</td>
+                <td><strong>الانقياد للهوى:</strong> خضوع للرغبة أو الانفعال أو الاعتياد دون تحكم.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s7" class="sec-block">
+        <h2 class="sec-h2">سادساً: كيف يعالج الإسلام الصراع الداخلي؟</h2>
+        <p>تتضافر في التصور الإسلامي وسائل عملية لبناء التوازن الداخلي: <strong>الصلاة</strong> (تجدد الصلة بالله وتضبط إيقاع اليوم)، و<strong>الصيام</strong> (يدرّب على ضبط الرغبات وتأجيلها)، و<strong>الذكر</strong> (يرسخ استحضار مراقبة الله)، و<strong>التوبة</strong> (تفتح باب الإصلاح بعد الخطأ)، و<strong>محاسبة النفس</strong> (تقوّم المسار باستمرار).</p>
+        <div class="note-strip">
+          قاعدة نبوية في الفطنة والعمل لما بعد الموت مقابل الاتكال على الأماني المجردة
+          <span class="note-source">[مروي في سنن الترمذي — حديث محاسبة النفس]</span>
+        </div>
+        <p>الحازم هو من يحاسب نفسه ويهيئ زاد ما بعد الموت، بينما العاجز هو من يترك نفسه لهواها ويكتفي بالتمني دون عمل أو انضباط.</p>
+      </section>
+
+      <section id="s8" class="sec-block">
+        <h2 class="sec-h2">سابعاً: الخاتمة – المعركة الحقيقية</h2>
+        <p>تتجلى مجاهدة النفس في مواقف الحياة اليومية: في الدراسة بين المثابرة والكسل، وفي العلاقات بين العفو والخصومة، وفي المعاملات بين الصدق والأمانة والمصلحة الفردية.</p>
+        <p><strong>سؤال الختام:</strong> ما الذي يوجّه اختياراتك فعلياً: عقلك وإرادتك وقيمك، أم رغباتك وأهواؤك؟</p>
+        <p>قوة الإنسان ليست في فرض سلطته على الآخرين، بل في مراجعة ذاته ومقاومة أخطائه والاعتراف بتقصيره والسعي لإصلاحه. فالرغبة ليست خصماً يُستأصل بالكامل، والعقل ليس مجرد مخزن للمعلومات؛ بل يحتاج الإنسان إلى توازن بين الفطرة والعقل والإيمان والإرادة، وأعظم إنجاز هو <strong>غلبة الإنسان على هواه</strong>. والسلام عليكم ورحمة الله تعالى وبركاته.</p>
+      </section>
+
+      <section id="s9" class="sec-block">
+        <h2 class="sec-h2">أسئلة للنقاش مع الطلاب</h2>
+        <p>اضغط على أي سؤال لإبرازه أثناء النقاش:</p>
+        <div class="q-stack">
+          <div class="q-item" onclick="toggleSel(this)">1. هل كل رغبة يشعر بها الإنسان تستحق الإشباع؟</div>
+          <div class="q-item" onclick="toggleSel(this)">2. لماذا قد يرتكب الإنسان خطأً وهو يعلم مسبقاً أنه خطأ؟</div>
+          <div class="q-item" onclick="toggleSel(this)">3. هل يمكن اعتبار الشخص الذي لا يستطيع مقاومة رغباته شخصاً حراً؟</div>
+          <div class="q-item" onclick="toggleSel(this)">4. هل الندم دليل على ضعف الإنسان أم على وجود ضمير حي؟</div>
+          <div class="q-item" onclick="toggleSel(this)">5. هل يستطيع العقل وحده ضبط الشهوات دون وجود وازع أخلاقي وروحي؟</div>
+        </div>
+      </section>
+
+      <section id="s10" class="sec-block">
+        <h2 class="sec-h2">المراجع العلمية</h2>
+        <ol class="ref-ordered">
+          <li>القرآن الكريم: سور آل عمران، ويوسف، والقيامة، والفجر، والجاثية.</li>
+          <li>الإمام الغزالي: <em>إحياء علوم الدين</em>، كتاب رياضة النفس وتهذيب الأخلاق.</li>
+          <li>ابن القيم الجوزية: <em>مدارج السالكين</em>.</li>
+          <li>السنة النبوية: سنن الترمذي في باب محاسبة النفس.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function toggleSel(el) {
+      el.classList.toggle("selected");
+    }
+  </script>
+</body>
+</html>
+
