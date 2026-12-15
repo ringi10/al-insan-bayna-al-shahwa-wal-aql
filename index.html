@@ -160,12 +160,14 @@
       font-weight: 700;
     }
 
-    /* منصة العرض التفاعلي المنساب */
+    /* منصة العرض التفاعلي المنساب بكامل المساحة */
     .slides-stage {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 36px;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 34px;
       gap: 12px;
       min-height: calc(100vh - 120px);
     }
@@ -176,11 +178,10 @@
 
     .stage-header {
       width: 100%;
-      max-width: 560px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--ink-secondary);
       padding: 0 2px;
     }
@@ -190,13 +191,12 @@
       font-weight: 700;
       background: var(--blue-mist);
       border: 1px solid var(--line-blue);
-      padding: 3px 11px;
+      padding: 3px 12px;
       border-radius: 999px;
     }
 
     .progress-bar {
       width: 100%;
-      max-width: 560px;
       height: 4px;
       background: var(--line-light);
       border-radius: 999px;
@@ -210,27 +210,26 @@
       transition: width 0.28s ease;
     }
 
-    /* بطاقة عرض متناسقة تملأ المساحة بانسجام وتفاعلية */
+    /* بطاقة عرض تمتد لملء كامل المساحة المتاحة بانسيابية */
     .rect-card {
+      flex: 1 1 auto;
       width: 100%;
-      max-width: 560px;
-      min-height: 440px;
-      max-height: 76vh;
+      min-height: calc(100vh - 245px);
       overflow-y: auto;
       background: var(--bg-pure);
       border: 1px solid var(--line-blue);
       border-right: 5px solid var(--blue-royal);
       border-top: 3px solid var(--blue-vivid);
       border-radius: 16px;
-      padding: 20px 22px;
+      padding: 24px 26px;
       box-shadow:
         0 18px 38px rgba(6, 43, 94, 0.08),
         inset 0 0 0 1px rgba(21, 101, 216, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      font-size: calc(0.92rem * var(--slide-scale));
+      gap: 16px;
+      font-size: calc(0.96rem * var(--slide-scale));
     }
 
     .card-top-meta {
@@ -241,80 +240,84 @@
     }
 
     .card-kicker {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--blue-vivid);
       letter-spacing: 0.2px;
     }
 
     .card-code {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--blue-royal);
       background: var(--bg-tint);
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 6px;
       border: 1px solid var(--line-light);
     }
 
     .card-heading {
       font-family: 'Amiri', serif;
-      font-size: calc(1.42rem * var(--slide-scale));
+      font-size: calc(1.6rem * var(--slide-scale));
       font-weight: 700;
       color: var(--blue-deep);
-      line-height: 1.32;
-      padding-bottom: 8px;
+      line-height: 1.35;
+      padding-bottom: 10px;
+      margin-top: 4px;
       border-bottom: 1px solid var(--line-light);
     }
 
     .card-sub {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--ink-secondary);
+      margin-top: 6px;
     }
 
     .card-content {
+      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      justify-content: center;
+      gap: 12px;
     }
 
     .card-text {
-      line-height: 1.62;
+      line-height: 1.72;
       color: var(--ink-primary);
     }
 
     .note-strip {
       font-family: 'Amiri', serif;
-      font-size: calc(1.06rem * var(--slide-scale));
+      font-size: calc(1.12rem * var(--slide-scale));
       background: var(--bg-tint);
-      border-right: 3px solid var(--blue-vivid);
-      padding: 9px 13px;
-      border-radius: 9px;
+      border-right: 4px solid var(--blue-vivid);
+      padding: 12px 16px;
+      border-radius: 10px;
       color: var(--blue-deep);
-      line-height: 1.58;
+      line-height: 1.65;
     }
 
     .note-source {
       display: block;
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--blue-royal);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .rect-stack {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
     }
 
     .rect-row {
       background: var(--bg-paper);
       border: 1px solid var(--line-light);
-      border-radius: 10px;
-      padding: 9px 12px;
-      line-height: 1.52;
+      border-radius: 11px;
+      padding: 11px 14px;
+      line-height: 1.58;
     }
 
     .rect-row strong {
@@ -326,10 +329,10 @@
       background: var(--bg-paper);
       border: 1px solid var(--line-blue);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .interactive-top {
@@ -341,17 +344,17 @@
     }
 
     .interactive-label {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--blue-royal);
     }
 
     .interactive-answer {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--blue-deep);
       background: var(--bg-tint);
       border-radius: 8px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-right: 3px solid var(--blue-azure);
       display: none;
     }
@@ -362,7 +365,6 @@
 
     .stage-footer {
       width: 100%;
-      max-width: 560px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -372,14 +374,14 @@
 
     .dots-wrap {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       border: none;
       background: #cbd7ea;
@@ -388,7 +390,7 @@
     }
 
     .dot.active {
-      width: 22px;
+      width: 24px;
       background: var(--blue-vivid);
     }
 
@@ -618,9 +620,13 @@
         position: static;
       }
 
+      .slides-stage {
+        padding: 14px 12px 24px;
+      }
+
       .rect-card {
-        min-height: 390px;
-        max-height: 76vh;
+        min-height: 460px;
+        padding: 18px 16px;
       }
     }
 
