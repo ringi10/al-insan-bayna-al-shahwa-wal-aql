@@ -1,85 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإنسان بين الشهوة والعقل — دراسة أكاديمية | جمال محمد يس «برنجي»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // تبويبات أطوار النفس
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabButtons.forEach(b => b.classList.remove('active'));
-        tabPanels.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            scholar: {
+              950: '#0a0c10',
+              900: '#10141c',
+              850: '#161b26',
+              800: '#1d2332',
+              700: '#2a3347',
+            },
+            parchment: {
+              100: '#f5f2eb',
+              200: '#e6dfd1',
+              300: '#cfc4ae',
+            },
+            brass: {
+              300: '#dec07b',
+              400: '#c8a352',
+              500: '#a98334',
+            },
+            slateink: {
+              200: '#d8dee9',
+              400: '#94a3b8',
+              500: '#64748b',
+            }
+          },
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0c10;
+      color: #f5f2eb;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      line-height: 1.9;
+      background-image:
+        linear-gradient(to bottom, rgba(16, 20, 28, 0.92), rgba(10, 12, 16, 0.98)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 163, 82, 0.025) 0px,
+          rgba(200, 163, 82, 0.025) 1px,
+          transparent 1px,
+          transparent 80px
+        );
+    }
 
-    // وضع العرض التقديمي (الشرائح)
-    const slides = [
+    .quran-text {
+      font-family: 'Amiri', serif;
+      line-height: 2.15;
+    }
+
+    .manuscript-panel {
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.94) 0%, rgba(16, 20, 28, 0.98) 100%);
+      border: 1px solid rgba(200, 163, 82, 0.22);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(245, 242, 235, 0.05);
+    }
+
+    .citation-rule {
+      border-right: 3px solid #c8a352;
+      background: rgba(10, 12, 16, 0.65);
+    }
+
+    .rule-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 163, 82, 0.35), transparent);
+    }
+
+    .slide-enter {
+      animation: fadeSlide 0.35s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0c10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a3347;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c8a352;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brass-400 selection:text-scholar-950">
+
+  <!-- مؤشر التقدم العلوي للقراءة -->
+  <div class="fixed top-0 inset-x-0 h-0.5 bg-scholar-850 z-50">
+    <div id="progress-bar" class="h-full bg-brass-400 w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- الشريط العلوي المؤسسي -->
+  <header class="sticky top-0 z-40 bg-scholar-950/92 backdrop-blur-md border-b border-brass-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 border border-brass-400/60 bg-scholar-850 flex items-center justify-center font-serif text-xl font-bold text-brass-300">
+          م
+        </div>
+        <div class="leading-snug">
+          <span class="block text-sm font-bold text-parchment-100">جامعة المغتربين</span>
+          <span class="block text-xs text-slateink-400">مقرر الثقافة الإسلامية • ورقة بحثية وعرض</span>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold text-slateink-200">
+        <a href="#sec-1" class="px-2.5 py-2 hover:text-brass-300 transition">I. المدخل</a>
+        <a href="#sec-2" class="px-2.5 py-2 hover:text-brass-300 transition">II. الشهوة</a>
+        <a href="#sec-3" class="px-2.5 py-2 hover:text-brass-300 transition">III. العقل والإرادة</a>
+        <a href="#sec-4" class="px-2.5 py-2 hover:text-brass-300 transition">IV. أطوار النفس</a>
+        <a href="#sec-5" class="px-2.5 py-2 hover:text-brass-300 transition">V. الحرية والهوى</a>
+        <a href="#sec-6" class="px-2.5 py-2 hover:text-brass-300 transition">VI. المنهج العملي</a>
+        <a href="#sec-7" class="px-2.5 py-2 hover:text-brass-300 transition">VII. النقاش</a>
+        <a href="#sec-8" class="px-2.5 py-2 hover:text-brass-300 transition">VIII. الخاتمة</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          onclick="openDeck(0)"
+          class="px-4 py-2 border border-brass-400 bg-scholar-850 hover:bg-brass-400 hover:text-scholar-950 text-brass-300 text-xs sm:text-sm font-bold transition cursor-pointer"
+        >
+          عرض القاعة (الشرائح)
+        </button>
+        <button
+          onclick="toggleDrawer()"
+          class="xl:hidden px-3 py-2 border border-scholar-700 bg-scholar-900 text-parchment-200 text-xs font-bold cursor-pointer"
+          aria-label="فهرس المحاور"
+        >
+          المحاور
+        </button>
+      </div>
+    </div>
+
+    <!-- فهرس المحاور للشاشات الأصغر -->
+    <div id="mobile-drawer" class="hidden xl:hidden border-t border-brass-400/15 bg-scholar-900 px-4 py-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold text-parchment-200">
+        <a href="#sec-1" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">I. المدخل المفاهيمي</a>
+        <a href="#sec-2" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">II. الشهوة والفطرة</a>
+        <a href="#sec-3" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">III. العقل والإرادة</a>
+        <a href="#sec-4" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">IV. أطوار النفس</a>
+        <a href="#sec-5" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">V. الحرية والهوى</a>
+        <a href="#sec-6" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">VI. المنهج العملي</a>
+        <a href="#sec-7" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">VII. أسئلة النقاش</a>
+        <a href="#sec-8" onclick="toggleDrawer()" class="p-2.5 bg-scholar-850 border border-scholar-700/70 hover:border-brass-400">VIII. الخاتمة والمراجع</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ترويسة البحث / المحاضرة الأكاديمية -->
+  <section id="top" class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto manuscript-panel p-7 sm:p-12 lg:p-14 relative">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-brass-400/20 pb-5 mb-8 text-xs sm:text-sm text-slateink-400">
+        <span>جامعة المغتربين • كلية العلوم والحوسبة / المقررات الجامعية</span>
+        <span class="text-brass-300 font-semibold">مقرر: الثقافة الإسلامية</span>
+      </div>
+
+      <p class="quran-text text-center text-xl sm:text-2xl text-brass-300 mb-5">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+
+      <h1 class="text-center text-3xl sm:text-5xl font-bold text-parchment-100 tracking-tight leading-tight mb-4">
+        الإنسان بين الشهوة والعقل
+      </h1>
+      <p class="text-center text-lg sm:text-2xl text-brass-300 font-medium mb-10">
+        معركة الإنسان مع نفسه: بين الرغبة والضمير والإرادة
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-b border-brass-400/20 py-5 mb-8 text-sm">
+        <div>
+          <span class="block text-xs text-slateink-400 mb-0.5">الباحث والمُقدِّم</span>
+          <strong class="text-parchment-100 font-bold">الطالب: جمال محمد يس «برنجي»</strong>
+        </div>
+        <div>
+          <span class="block text-xs text-slateink-400 mb-0.5">المجال العلمي</span>
+          <strong class="text-parchment-200 font-semibold">دراسة في النفس الإنسانية وتزكية الإرادة</strong>
+        </div>
+        <div>
+          <span class="block text-xs text-slateink-400 mb-0.5">النمط التقديمي</span>
+          <strong class="text-parchment-200 font-semibold">قراءة تحليلية + شرائح عرض للقاعة</strong>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm text-slateink-400 max-w-2xl">
+          تتناول هذه المادة العلمية إشكالية التجاذب الداخلي في الكيان الإنساني، وتوازن العقل والشهوة في ضوء النصوص القرآنية والنبوية والمنهج التربوي الإسلامي.
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="#sec-1" class="px-5 py-2.5 bg-brass-400 hover:bg-brass-300 text-scholar-950 font-bold text-xs sm:text-sm transition">
+            مطالعة المحاور
+          </a>
+          <button onclick="openDeck(0)" class="px-5 py-2.5 border border-brass-400/50 hover:border-brass-300 text-brass-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+            بدء العرض (9 شرائح)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule-line max-w-6xl mx-auto"></div>
+
+  <!-- الهيكل البحثي الرئيسي مع فهرس جانبي ثابت في الشاشات الواسعة -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:grid lg:grid-cols-12 lg:gap-10">
+
+    <!-- فهرس المحتويات الجانبي -->
+    <aside class="hidden lg:block lg:col-span-3">
+      <div class="sticky top-24 manuscript-panel p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-brass-400 border-b border-brass-400/20 pb-3 mb-4">
+          فهرس المحاور العلمية
+        </div>
+        <ul class="space-y-2 text-xs font-semibold text-slateink-200">
+          <li><a href="#sec-1" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">I. المقدمة: ماهية الإنسان ومكامن الصراع</a></li>
+          <li><a href="#sec-2" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">II. الشهوة: الفطرة والضبط</a></li>
+          <li><a href="#sec-3" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">III. العقل والإرادة: فجوة التطبيق</a></li>
+          <li><a href="#sec-4" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">IV. أطوار النفس في القرآن الكريم</a></li>
+          <li><a href="#sec-5" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">V. الحرية والهوى: موازنة مقارنة</a></li>
+          <li><a href="#sec-6" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">VI. المنهج العملي لعلاج الصراع</a></li>
+          <li><a href="#sec-7" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">VII. أسئلة المناقشة والحوار</a></li>
+          <li><a href="#sec-8" class="block py-1.5 px-2 hover:text-brass-300 hover:bg-scholar-800/60 transition">VIII. الخاتمة والمراجع</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- متن المحاور -->
+    <div class="lg:col-span-9 space-y-16">
+
+      <!-- I. المقدمة -->
+      <section id="sec-1" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور الأول • الإطار التمهيدي</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">أولاً: المقدمة – من هو الإنسان؟</h2>
+          </div>
+          <button onclick="openDeck(1)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 2 ↗
+          </button>
+        </div>
+
+        <div class="citation-rule p-5 mb-6">
+          <p class="text-xs font-bold text-brass-400 mb-1">إشكالية البحث والافتتاح</p>
+          <p class="text-base sm:text-lg font-bold text-parchment-100">
+            «لماذا يفعل الإنسان أحياناً ما يعلم يقيناً أنه خطأ؟»
+          </p>
+        </div>
+
+        <p class="text-parchment-200 mb-4">
+          قد يكرر المرء سلوكاً يدرك ضرره، أو يقرر التغيير ثم يعود إلى عادته السابقة؛ ولا يُفسَّر ذلك باختزال الإنسان في بعدٍ واحد، بل بدراسة تركيبه الداخلي الذي يجمع بين قوى متفاعلة:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+          <div class="p-5 bg-scholar-950/70 border border-scholar-700">
+            <span class="text-xs font-bold text-brass-400">01 • الإدراك والموازنة</span>
+            <h3 class="text-lg font-bold text-parchment-100 mt-1 mb-1.5">العقل</h3>
+            <p class="text-sm text-slateink-200">يميز الصواب من الخطأ ويستشرف عواقب الأفعال قبل وقوعها.</p>
+          </div>
+          <div class="p-5 bg-scholar-950/70 border border-scholar-700">
+            <span class="text-xs font-bold text-brass-400">02 • الميل والدافع</span>
+            <h3 class="text-lg font-bold text-parchment-100 mt-1 mb-1.5">النفس</h3>
+            <p class="text-sm text-slateink-200">تحمل الرغبات والنوازع، وتميل إلى الراحة والإشباع العاجل.</p>
+          </div>
+          <div class="p-5 bg-scholar-950/70 border border-scholar-700">
+            <span class="text-xs font-bold text-brass-400">03 • المراجعة والتقويم</span>
+            <h3 class="text-lg font-bold text-parchment-100 mt-1 mb-1.5">الضمير</h3>
+            <p class="text-sm text-slateink-200">رقيب داخلي يوقظ الشعور بالمسؤولية ويحاسب عند الانحراف.</p>
+          </div>
+          <div class="p-5 bg-scholar-950/70 border border-scholar-700">
+            <span class="text-xs font-bold text-brass-400">04 • الحسم والتنفيذ</span>
+            <h3 class="text-lg font-bold text-parchment-100 mt-1 mb-1.5">الإرادة</h3>
+            <p class="text-sm text-slateink-200">العزم العملي الذي يوجّه السلوك ويحسم الصراع الداخلي.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- II. الشهوة -->
+      <section id="sec-2" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور الثاني • التأصيل الشرعي والفطري</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">ثانياً: الشهوة – هل الرغبة عيب في الإنسان؟</h2>
+          </div>
+          <button onclick="openDeck(2)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 3 ↗
+          </button>
+        </div>
+
+        <p class="text-parchment-200 mb-5">
+          الشهوة في أصلها ليست عيباً ولا إثماً في ذاتها؛ فحب المال والراحة والطعام والمكانة دوافع فطرية أودعها الله في الإنسان. إنما يقع الخلل حين تتحول الرغبة من حاجة مضبوطة يملكها الإنسان إلى قوة تسيطر عليه وتستعبده.
+        </p>
+
+        <div class="citation-rule p-6 my-6 text-center">
+          <p class="quran-text text-2xl sm:text-3xl text-brass-300 font-bold mb-2">
+            ﴿زُيِّنَ لِلنَّاسِ حُبُّ الشَّهَوَاتِ مِنَ النِّسَاءِ وَالْبَنِينَ وَالْقَنَاطِيرِ الْمُقَنْطَرَةِ مِنَ الذَّهَبِ وَالْفِضَّةِ﴾
+          </p>
+          <span class="text-xs text-slateink-400">[سورة آل عمران: 14]</span>
+        </div>
+
+        <p class="text-parchment-200">
+          ومن هنا يتضح أن الإسلام لم يأتِ لإلغاء فطرة الإنسان أو كبت رغباته، بل جاء <strong>لتهذيبها وتنظيمها</strong> ضمن ضوابط تمنحها مشروعيتها وتصون الإنسان من طغيانها.
+        </p>
+      </section>
+
+      <!-- III. العقل والإرادة -->
+      <section id="sec-3" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور الثالث • تحليل فجوة الفعل</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">ثالثاً: العقل – لماذا لا نفعل دائماً ما نعرف أنه صحيح؟</h2>
+          </div>
+          <button onclick="openDeck(3)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 4 ↗
+          </button>
+        </div>
+
+        <p class="text-parchment-200 mb-6">
+          قد يدرك الطالب أن التسويف يضر بمستقبله الدراسي، وقد يدرك المرء أن الغضب يفسد علاقاته، ومع ذلك يقع في الخطأ؛ لأن <strong>المعرفة</strong> وحدها لا تكفي ما لم تقترن بـ<strong>الاقتناع</strong> و<strong>الإرادة</strong> القادرة على التنفيذ.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-5 bg-scholar-950/70 border border-scholar-700">
+            <span class="text-xs font-bold text-brass-400">المرتبة الأولى</span>
+            <h3 class="text-lg font-bold text-parchment-100 mt-1 mb-1">المعرفة</h3>
+            <p class="text-xs sm:text-sm text-slateink-200">إدراك الحقائق والتمييز بين الصواب والخطأ.</p>
+          </div>
+          <div class="p-5 bg-scholar-950/70 border border-scholar-700">
+            <span class="text-xs font-bold text-brass-400">المرتبة الثانية</span>
+            <h3 class="text-lg font-bold text-parchment-100 mt-1 mb-1">الاقتناع</h3>
+            <p class="text-xs sm:text-sm text-slateink-200">استقرار القناعة الداخلية بقيمة الصواب وأثره.</p>
+          </div>
+          <div class="p-5 bg-scholar-950/70 border border-brass-400/40">
+            <span class="text-xs font-bold text-brass-300">المرتبة الثالثة</span>
+            <h3 class="text-lg font-bold text-parchment-100 mt-1 mb-1">الإرادة والتربية</h3>
+            <p class="text-xs sm:text-sm text-slateink-200">القدرة العملية على التطبيق وضبط النزعات.</p>
+          </div>
+        </div>
+
+        <div class="citation-rule p-4 text-sm text-parchment-200">
+          <strong>خلاصة المحور:</strong> إصلاح السلوك لا يتحقق بمجرد تراكم المعلومات، بل بتربية النفس وتقوية الإرادة.
+        </div>
+      </section>
+
+      <!-- IV. أطوار النفس في القرآن الكريم (تفاعلي) -->
+      <section id="sec-4" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور الرابع • المقامات النفسية في الوحي</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">رابعاً: النفس الإنسانية في القرآن الكريم</h2>
+          </div>
+          <button onclick="openDeck(4)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 5 ↗
+          </button>
+        </div>
+
+        <p class="text-parchment-200 mb-5">
+          يعرض القرآن الكريم أحوال النفس الإنسانية في مسارٍ يبرز ما قد يعتريها من جموح أو محاسبة أو سكينة، ويدعو إلى تزكيتها والارتقاء بها:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6" role="tablist">
+          <button id="tab-0" onclick="setSoulTab(0)" class="soul-tab p-3.5 text-right border border-brass-400 bg-scholar-800 text-parchment-100 font-bold text-sm cursor-pointer">
+            1. النفس الأمّارة بالسوء
+          </button>
+          <button id="tab-1" onclick="setSoulTab(1)" class="soul-tab p-3.5 text-right border border-scholar-700 bg-scholar-950/60 text-slateink-200 font-bold text-sm cursor-pointer">
+            2. النفس اللوّامة
+          </button>
+          <button id="tab-2" onclick="setSoulTab(2)" class="soul-tab p-3.5 text-right border border-scholar-700 bg-scholar-950/60 text-slateink-200 font-bold text-sm cursor-pointer">
+            3. النفس المطمئنة
+          </button>
+        </div>
+
+        <div id="soul-detail" class="p-6 bg-scholar-950/80 border border-brass-400/25"></div>
+      </section>
+
+      <!-- V. الحرية والهوى + جدول المقارنة -->
+      <section id="sec-5" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور الخامس • مفهوم الحرية الحقيقية</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">خامساً: الحرية – هل أنت فعلاً حر؟</h2>
+          </div>
+          <button onclick="openDeck(5)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 6 ↗
+          </button>
+        </div>
+
+        <p class="text-parchment-200 mb-4">
+          من يعجز عن مقاومة إدمان أو غضب أو رغبة عارضة ليس حراً بمجرد تلبية رغباته، بل هو أسيرٌ لما يغلبه؛ فالحرية الحقيقية هي <strong>القدرة على الاختيار الواعي</strong> وضبط النفس لا الانقياد الأعمى للهوى.
+        </p>
+
+        <div class="citation-rule p-5 my-6 text-center">
+          <p class="quran-text text-2xl sm:text-3xl text-brass-300 font-bold mb-1">
+            ﴿أَفَرَأَيْتَ مَنِ اتَّخَذَ إِلَٰهَهُ هَوَاهُ﴾
+          </p>
+          <span class="text-xs text-slateink-400">[سورة الجاثية: 23]</span>
+        </div>
+
+        <div class="overflow-x-auto mt-6 border border-scholar-700">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-scholar-850 text-brass-300 border-b border-scholar-700">
+                <th class="p-4 font-bold">المعيار التحليلي</th>
+                <th class="p-4 font-bold">الحرية المنضبطة بالعقل والإرادة</th>
+                <th class="p-4 font-bold">الانقياد للهوى والشهوة المنفلتة</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-scholar-700/70 bg-scholar-950/60 text-parchment-200">
+              <tr>
+                <td class="p-4 font-bold text-brass-200">مرجعية القرار</td>
+                <td class="p-4">العقل الموازن، القيم، والإرادة الواعية</td>
+                <td class="p-4">الرغبة الآنية، الغضب، أو الاندفاع العابر</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold text-brass-200">تقدير العواقب</td>
+                <td class="p-4">مراعاة المآلات والالتزام بالمسؤولية</td>
+                <td class="p-4">تغليب اللذة العاجلة وتجاهل النتائج</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold text-brass-200">الأثر النفسي</td>
+                <td class="p-4">اتزان داخلي، طمأنينة، وتزكية</td>
+                <td class="p-4">أسر داخلي، اضطراب، وتكرار للندم</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VI. المنهج العملي لعلاج الصراع الداخلي -->
+      <section id="sec-6" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور السادس • الوسائل التربوية والتزكية</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">سادساً: كيف يعالج الإسلام الصراع الداخلي؟</h2>
+          </div>
+          <button onclick="openDeck(6)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 7 ↗
+          </button>
+        </div>
+
+        <p class="text-parchment-200 mb-6">
+          يقدم المنهج الإسلامي وسائل عملية متكاملة لتقوية الإرادة وتهذيب الرغبات:
+        </p>
+
+        <ul class="space-y-3 mb-7 text-sm sm:text-base text-parchment-200">
+          <li class="p-4 bg-scholar-950/70 border border-scholar-700"><strong class="text-brass-300">الصلاة:</strong> تقوّي الصلة بالله وتدعم الاستقامة.</li>
+          <li class="p-4 bg-scholar-950/70 border border-scholar-700"><strong class="text-brass-300">الصيام:</strong> يدرّب النفس على ضبط الرغبات وتحمل مشقة الامتناع.</li>
+          <li class="p-4 bg-scholar-950/70 border border-scholar-700"><strong class="text-brass-300">الذكر:</strong> يرسّخ استحضار مراقبة الله في مختلف الأحوال.</li>
+          <li class="p-4 bg-scholar-950/70 border border-scholar-700"><strong class="text-brass-300">التوبة:</strong> تفتح باب الرجوع والإصلاح وتجديد العزم بعد الزلل.</li>
+          <li class="p-4 bg-scholar-950/70 border border-scholar-700"><strong class="text-brass-300">محاسبة النفس:</strong> أداة مراجعة مستمرة لتقويم السلوك وتصحيحه.</li>
+        </ul>
+
+        <div class="citation-rule p-5">
+          <p class="quran-text text-xl sm:text-2xl text-parchment-100 font-bold mb-2">
+            «الكَيِّسُ مَن دانَ نفسَهُ وعَمِلَ لِما بعدَ الموتِ، والعاجزُ مَن أتبعَ نفسَهُ هواها وتمنَّى على اللهِ»
+          </p>
+          <p class="text-xs text-brass-400 font-semibold">[رواه الترمذي — الكيّس من يحاسب نفسه ويتحمل مسؤولية أفعاله ولا يتركها للهوى بلا ضابط]</p>
+        </div>
+      </section>
+
+      <!-- VII. أسئلة النقاش -->
+      <section id="sec-7" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور السابع • الحوار الأكاديمي</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">سابعاً: أسئلة للنقاش مع الطلاب</h2>
+          </div>
+          <button onclick="openDeck(7)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 8 ↗
+          </button>
+        </div>
+        <div id="qa-list" class="space-y-3"></div>
+      </section>
+
+      <!-- VIII. الخاتمة والمراجع -->
+      <section id="sec-8" class="scroll-mt-24 manuscript-panel p-6 sm:p-10">
+        <div class="flex items-center justify-between gap-4 border-b border-brass-400/20 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold text-brass-400">المحور الثامن • التلخيص والتوثيق</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-parchment-100 mt-1">ثامناً: الخاتمة والمراجع</h2>
+          </div>
+          <button onclick="openDeck(8)" class="text-xs font-semibold text-brass-300 border border-brass-400/30 px-3 py-1.5 hover:border-brass-300 cursor-pointer">
+            شريحة 9 ↗
+          </button>
+        </div>
+
+        <p class="text-parchment-200 mb-4">
+          يتجلى هذا الصراع في الحياة اليومية في الدراسة بين الاجتهاد والكسل، وفي العلاقات بين التسامح والانتقام، وفي المعاملات بين الصدق والأمانة والمصلحة.
+        </p>
+
+        <div class="citation-rule p-5 my-6">
+          <p class="text-base sm:text-lg font-bold text-brass-300 mb-2">
+            من الذي يقود حياتك فعلياً: عقلك وإرادتك وقيمك، أم رغباتك وأهواؤك؟
+          </p>
+          <p class="text-sm text-parchment-200">
+            يحتاج الإنسان إلى التوازن بين فطرته وعقله وإيمانه وإرادته؛ وأصعب انتصار هو انتصار الإنسان على نفسه.
+          </p>
+        </div>
+
+        <h3 class="text-lg font-bold text-brass-300 mt-8 mb-3">المراجع</h3>
+        <ol class="list-decimal list-inside space-y-2 text-sm text-slateink-200">
+          <li>القرآن الكريم: سور آل عمران، ويوسف، والقيامة، والفجر، والجاثية.</li>
+          <li>الإمام الغزالي: <em>إحياء علوم الدين</em>، كتاب رياضة النفس وتهذيب الأخلاق.</li>
+          <li>ابن القيم: <em>مدارج السالكين</em>.</li>
+          <li>صحيح السنة النبوية: حديث «الكيس من دان نفسه» — <em>سنن الترمذي</em>.</li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="border-t border-brass-400/20 bg-scholar-950 py-8 px-4 sm:px-6 lg:px-8 text-xs sm:text-sm text-slateink-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-parchment-200 font-semibold">
+        الإنسان بين الشهوة والعقل — جامعة المغتربين • مقرر الثقافة الإسلامية
+      </div>
+      <div class="text-brass-300 font-bold">
+        إعداد وتقديم: الطالب جمال محمد يس «برنجي»
+      </div>
+    </div>
+  </footer>
+
+  <!-- وضع شرائح العرض للقاعة -->
+  <div id="deck-overlay" class="fixed inset-0 z-50 hidden bg-scholar-950 flex-col justify-between p-4 sm:p-8">
+    <div class="flex items-center justify-between border-b border-brass-400/20 pb-4">
+      <span id="deck-counter" class="text-xs sm:text-sm font-bold text-brass-300">شريحة 1 من 9</span>
+      <span class="hidden sm:inline text-xs text-slateink-400">جمال محمد يس «برنجي» • جامعة المغتربين</span>
+      <button onclick="closeDeck()" class="px-3.5 py-1.5 border border-brass-400/40 text-parchment-100 text-xs font-bold hover:border-brass-300 cursor-pointer">
+        إغلاق ✕
+      </button>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center py-6 overflow-y-auto">
+      <div id="deck-stage" class="w-full max-w-4xl manuscript-panel p-7 sm:p-12 slide-enter"></div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-brass-400/20 pt-4">
+      <button id="deck-prev" onclick="moveDeck(-1)" class="px-5 py-2.5 border border-scholar-700 bg-scholar-900 text-parchment-100 text-xs sm:text-sm font-bold disabled:opacity-35 cursor-pointer">
+        → السابقة
+      </button>
+      <button id="deck-next" onclick="moveDeck(1)" class="px-5 py-2.5 bg-brass-400 text-scholar-950 text-xs sm:text-sm font-bold disabled:opacity-35 cursor-pointer">
+        التالية ←
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const soulItems = [
       {
-        title: "الإنسان بين الشهوة والعقل",
-        body: "معركة الإنسان مع نفسه: بين الرغبة والضمير والإرادة — عرض تقديمي من الطالب جمال محمد يس \"برنجي\" (جامعة المغتربين • الثقافة الإسلامية)."
+        title: "1. النفس الأمّارة بالسوء",
+        verse: "﴿إِنَّ النَّفْسَ لَأَمَّارَةٌ بِالسُّوءِ إِلَّا مَا رَحِمَ رَبِّي﴾ [يوسف: 53]",
+        text: "هي النفس التي تدفع الإنسان وراء رغباته وأهوائه من غير مراعاة للضوابط والعواقب."
       },
       {
-        title: "أولاً: المقدمة – من هو الإنسان؟",
-        body: "لماذا يفعل الإنسان أحياناً ما يعلم يقيناً أنه خطأ؟ الإنسان عقل يميّز، ونفس ترغب، وضمير يحاسب، وإرادة تحدد الاتجاه."
+        title: "2. النفس اللوّامة",
+        verse: "﴿وَلَا أُقْسِمُ بِالنَّفْسِ اللَّوَّامَةِ﴾ [القيامة: 2]",
+        text: "هي النفس التي تراجع الإنسان وتلومه على أخطائه؛ فإذا غضب شخص وجرح عزيزاً ثم ندم وحاسب نفسه بعد أن هدأ، فذلك مظهر من مظاهر اللوم الداخلي ويقظة الضمير."
       },
       {
-        title: "ثانياً: الشهوة – طاقة فطرية لا عيب في ذاتها",
-        body: "حب المال والراحة والطعام والمكانة دوافع فطرية؛ والإشكال يبدأ حين تتحول الرغبة من حاجة يتحكم فيها الإنسان إلى حاجة تتحكم فيه. ﴿زُيِّنَ لِلنَّاسِ حُبُّ الشَّهَوَاتِ...﴾ [آل عمران: 14]."
-      },
-      {
-        title: "ثالثاً: العقل والإرادة",
-        body: "العقل يميّز ويقدّر العواقب، لكن المعرفة وحدها لا تكفي دون الاقتناع والإرادة؛ ولهذا يحتاج الإصلاح إلى تربية النفس وتقوية الإرادة."
-      },
-      {
-        title: "رابعاً: أحوال النفس في القرآن الكريم",
-        body: "النفس الأمارة بالسوء [يوسف: 53]، والنفس اللوامة [القيامة: 2]، والنفس المطمئنة [الفجر: 27-28] — دعوة للتزكية والارتقاء."
-      },
-      {
-        title: "خامساً: الحرية الحقيقية",
-        body: "الحرية ليست انقياداً أعمى وراء كل رغبة أو هوى ﴿أَفَرَأَيْتَ مَنِ اتَّخَذَ إِلَٰهَهُ هَوَاهُ﴾ [الجاثية: 23]، بل هي القدرة على الاختيار الواعي وضبط الذات."
-      },
-      {
-        title: "سادساً: علاج الصراع الداخلي",
-        body: "الصلاة، الصيام، الذكر، التوبة، ومحاسبة النفس؛ وقول النبي ﷺ: «الكَيِّسُ مَن دانَ نفسَهُ وعَمِلَ لِما بعدَ الموتِ...» [رواه الترمذي]."
-      },
-      {
-        title: "سابعاً: الخاتمة، النقاش، والمراجع",
-        body: "التوازن بين الفطرة والعقل والإيمان والإرادة؛ وأصعب انتصار هو انتصار الإنسان على نفسه. عرض تقديمي من الطالب جمال محمد يس \"برنجي\"."
+        title: "3. النفس المطمئنة",
+        verse: "﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ۝ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَرْضِيَّةً﴾ [الفجر: 27-28]",
+        text: "هي النفس التي بلغت مقام الطمأنينة والرضا والإيمان؛ والقرآن يوجّه الإنسان نحو تزكية نفسه والارتقاء بها."
       }
     ];
 
-    let currentSlide = 0;
-    const slideBox = document.getElementById('slideBox');
-    const slideCounter = document.getElementById('slideCounter');
-    const toggleBtn = document.getElementById('toggleSlideMode');
-
-    function renderSlide() {
-      const s = slides[currentSlide];
-      slideBox.innerHTML = `
-        <div class="slide-top-meta">
-          <span>عرض تقديمي من الطالب جمال محمد يس "برنجي"</span>
-          <span>شريحة ${currentSlide + 1} من ${slides.length}</span>
-        </div>
-        <h2>${s.title}</h2>
-        <p style="font-size: 1.25rem; color: #f5f2fa;">${s.body}</p>
+    function setSoulTab(i) {
+      document.querySelectorAll('.soul-tab').forEach((el, idx) => {
+        if (idx === i) {
+          el.className = "soul-tab p-3.5 text-right border border-brass-400 bg-scholar-800 text-parchment-100 font-bold text-sm cursor-pointer";
+        } else {
+          el.className = "soul-tab p-3.5 text-right border border-scholar-700 bg-scholar-950/60 text-slateink-200 font-bold text-sm cursor-pointer";
+        }
+      });
+      const s = soulItems[i];
+      document.getElementById('soul-detail').innerHTML = `
+        <h3 class="text-xl font-bold text-brass-300 mb-3">${s.title}</h3>
+        <p class="quran-text text-xl sm:text-2xl text-parchment-100 mb-4">${s.verse}</p>
+        <p class="text-sm sm:text-base text-parchment-200">${s.text}</p>
       `;
-      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+    setSoulTab(0);
+
+    const qaData = [
+      { q: "1. هل كل رغبة يشعر بها الإنسان تستحق الإشباع؟", a: "لا؛ لأن بعض الرغبات ضارة أو مؤذية للنفس وللآخرين أو تتعارض مع القيم، فيجب ضبطها وتأجيلها أو توجيهها." },
+      { q: "2. لماذا قد يرتكب الإنسان خطأً وهو يعلم مسبقاً أنه خطأ؟", a: "بسبب الفارق بين المعرفة والاقتناع والإرادة، أو غلبة الانفعال والرغبة العاجلة وتبرير النفس للخطأ." },
+      { q: "3. هل يمكن اعتبار الشخص الذي لا يستطيع مقاومة رغباته شخصاً حراً؟", a: "الحرية الحقيقية تكمن في القدرة على الاختيار والامتناع الواعي، لا في الانقياد القسري وراء كل رغبة." },
+      { q: "4. هل الندم دليل على ضعف الإنسان أم على وجود ضمير حي؟", a: "الندم يرتبط بيقظة النفس اللوامة والضمير، ويصبح إيجابياً حين يتحول إلى مراجعة وإصلاح لا إلى إحباط دائم." },
+      { q: "5. هل يستطيع العقل وحده ضبط الشهوات دون وجود وازع أخلاقي وروحي؟", a: "قد يدرك العقل الضرر، لكن الوازع الإيماني والأخلاقي والإرادة والعبادات تمنح الدافعية والثبات وقت الضغط." }
+    ];
+
+    document.getElementById('qa-list').innerHTML = qaData.map((item, idx) => `
+      <div class="border border-scholar-700 bg-scholar-950/60">
+        <button onclick="toggleQa(${idx})" class="w-full p-4 text-right flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-parchment-100 hover:bg-scholar-850/60 cursor-pointer">
+          <span>${item.q}</span>
+          <span id="qa-sign-${idx}" class="text-brass-400 font-bold shrink-0">+</span>
+        </button>
+        <div id="qa-ans-${idx}" class="hidden px-4 pb-4 pt-2 border-t border-scholar-700/60 text-xs sm:text-sm text-slateink-200">
+          ${item.a}
+        </div>
+      </div>
+    `).join('');
+
+    function toggleQa(idx) {
+      const box = document.getElementById(`qa-ans-${idx}`);
+      const sign = document.getElementById(`qa-sign-${idx}`);
+      const open = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !open);
+      sign.textContent = open ? '−' : '+';
     }
 
-    toggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('slide-mode');
-      toggleBtn.textContent = document.body.classList.contains('slide-mode')
-        ? 'العودة لوضع الشرح الكامل'
-        : 'وضع شرائح العرض';
-      renderSlide();
+    const deckSlides = [
+      { title: "الإنسان بين الشهوة والعقل", sub: "معركة الإنسان مع نفسه: بين الرغبة والضمير والإرادة", body: "جامعة المغتربين • مقرر الثقافة الإسلامية — إعداد وتقديم: الطالب جمال محمد يس «برنجي»." },
+      { title: "أولاً: المقدمة – من هو الإنسان؟", sub: "لماذا يفعل الإنسان أحياناً ما يعلم يقيناً أنه خطأ؟", body: "الإنسان كيان يجمع بين العقل المميِّز، والنفس الراغبة، والضمير المحاسِب، والإرادة الموجِّهة." },
+      { title: "ثانياً: الشهوة – طاقة فطرية لا عيب في ذاتها", sub: "﴿زُيِّنَ لِلنَّاسِ حُبُّ الشَّهَوَاتِ...﴾ [آل عمران: 14]", body: "الإسلام لا يلغي الرغبات الفطرية، بل يهذبها وينظمها لئلا تتحول إلى قيد يسيطر على الإنسان." },
+      { title: "ثالثاً: العقل والإرادة", sub: "المعرفة • الاقتناع • الإرادة والتربية", body: "معرفة الصواب لا تكفي وحدها عند غلبة الانفعال أو التسويف؛ بل يحتاج الإصلاح إلى تربية للنفس وتقوية للإرادة." },
+      { title: "رابعاً: النفس الإنسانية في القرآن الكريم", sub: "الأمّارة بالسوء • اللوّامة • المطمئنة", body: "القرآن يشخّص أحوال النفس ويدعو إلى تزكيتها والارتقاء بها نحو الطمأنينة والرضا." },
+      { title: "خامساً: الحرية – هل أنت فعلاً حر؟", sub: "﴿أَفَرَأَيْتَ مَنِ اتَّخَذَ إِلَٰهَهُ هَوَاهُ﴾ [الجاثية: 23]", body: "الحرية الحقيقية هي القدرة على الاختيار وضبط النفس، وليست الانقياد وراء كل رغبة أو هوى." },
+      { title: "سادساً: علاج الصراع الداخلي", sub: "الصلاة • الصيام • الذكر • التوبة • محاسبة النفس", body: "«الكَيِّسُ مَن دانَ نفسَهُ وعَمِلَ لِما بعدَ الموتِ، والعاجزُ مَن أتبعَ نفسَهُ هواها وتمنَّى على اللهِ» [رواه الترمذي]." },
+      { title: "سابعاً: أسئلة النقاش", sub: "تطبيقات الحياة اليومية والجامعية", body: "النظر في الرغبة، وفجوة المعرفة والعمل، وحقيقة الحرية، والندم، والوازع الأخلاقي والروحي." },
+      { title: "ثامناً: الخاتمة", sub: "التوازن والانتصار على النفس", body: "من يقود حياتك فعلياً؟ أصعب انتصار هو انتصار الإنسان على نفسه. عرض تقديمي من الطالب جمال محمد يس «برنجي»." }
+    ];
+
+    let deckIdx = 0;
+    function openDeck(i = 0) {
+      deckIdx = i;
+      document.getElementById('deck-overlay').classList.remove('hidden');
+      document.getElementById('deck-overlay').classList.add('flex');
+      renderDeck();
+    }
+    function closeDeck() {
+      document.getElementById('deck-overlay').classList.add('hidden');
+      document.getElementById('deck-overlay').classList.remove('flex');
+    }
+    function moveDeck(d) {
+      const next = deckIdx + d;
+      if (next >= 0 && next < deckSlides.length) {
+        deckIdx = next;
+        renderDeck();
+      }
+    }
+    function renderDeck() {
+      const s = deckSlides[deckIdx];
+      const stage = document.getElementById('deck-stage');
+      stage.classList.remove('slide-enter');
+      void stage.offsetWidth;
+      stage.classList.add('slide-enter');
+      stage.innerHTML = `
+        <span class="text-xs font-bold text-brass-400">شريحة ${deckIdx + 1} من ${deckSlides.length}</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-parchment-100 mt-2 mb-3">${s.title}</h2>
+        <p class="text-base sm:text-xl text-brass-300 font-semibold mb-6">${s.sub}</p>
+        <p class="quran-text text-xl sm:text-2xl text-parchment-200">${s.body}</p>
+      `;
+      document.getElementById('deck-counter').textContent = `شريحة ${deckIdx + 1} من ${deckSlides.length}`;
+      document.getElementById('deck-prev').disabled = deckIdx === 0;
+      document.getElementById('deck-next').disabled = deckIdx === deckSlides.length - 1;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('deck-overlay').classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeDeck();
+      if (e.key === 'ArrowLeft') moveDeck(1);
+      if (e.key === 'ArrowRight') moveDeck(-1);
     });
 
-    document.getElementById('prevSlide').addEventListener('click', () => {
-      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-      renderSlide();
-    });
+    function toggleDrawer() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    }
 
-    document.getElementById('nextSlide').addEventListener('click', () => {
-      currentSlide = (currentSlide + 1) % slides.length;
-      renderSlide();
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
     });
   </script>
+</body>
+</html>
+
