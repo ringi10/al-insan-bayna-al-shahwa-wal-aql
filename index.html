@@ -40,7 +40,7 @@
       background-color: var(--bg-pure);
       color: var(--ink-primary);
       min-height: 100vh;
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
       background-image:
         radial-gradient(circle at 12% 8%, rgba(21, 101, 216, 0.05) 0%, transparent 38%),
@@ -153,13 +153,20 @@
       box-shadow: 0 4px 12px rgba(21, 101, 216, 0.22);
     }
 
-    /* منصة العرض المستطيل التجريدي */
+    .btn-ghost {
+      background: var(--bg-tint);
+      border-color: var(--line-blue);
+      color: var(--blue-royal);
+      font-weight: 700;
+    }
+
+    /* منصة العرض التفاعلي المنساب */
     .slides-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 14px 32px;
-      gap: 11px;
+      padding: 20px 16px 36px;
+      gap: 12px;
       min-height: calc(100vh - 120px);
     }
 
@@ -169,11 +176,11 @@
 
     .stage-header {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--ink-secondary);
       padding: 0 2px;
     }
@@ -183,13 +190,13 @@
       font-weight: 700;
       background: var(--blue-mist);
       border: 1px solid var(--line-blue);
-      padding: 2px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
     }
 
     .progress-bar {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       height: 4px;
       background: var(--line-light);
       border-radius: 999px;
@@ -200,31 +207,30 @@
       height: 100%;
       width: 10%;
       background: linear-gradient(90deg, var(--blue-deep), var(--blue-vivid), var(--blue-azure));
-      transition: width 0.25s ease;
+      transition: width 0.28s ease;
     }
 
-    /* بطاقة مستطيلة معمارية غير تقليدية */
+    /* بطاقة عرض متناسقة تملأ المساحة بانسجام وتفاعلية */
     .rect-card {
-      position: relative;
       width: 100%;
-      max-width: 520px;
-      aspect-ratio: 4 / 5;
-      max-height: 70vh;
+      max-width: 560px;
+      min-height: 440px;
+      max-height: 76vh;
       overflow-y: auto;
       background: var(--bg-pure);
       border: 1px solid var(--line-blue);
       border-right: 5px solid var(--blue-royal);
       border-top: 3px solid var(--blue-vivid);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       box-shadow:
         0 18px 38px rgba(6, 43, 94, 0.08),
         inset 0 0 0 1px rgba(21, 101, 216, 0.05);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      gap: 9px;
-      font-size: calc(0.89rem * var(--slide-scale));
+      justify-content: space-between;
+      gap: 12px;
+      font-size: calc(0.92rem * var(--slide-scale));
     }
 
     .card-top-meta {
@@ -235,63 +241,63 @@
     }
 
     .card-kicker {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--blue-vivid);
       letter-spacing: 0.2px;
     }
 
     .card-code {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--blue-royal);
       background: var(--bg-tint);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 6px;
       border: 1px solid var(--line-light);
     }
 
     .card-heading {
       font-family: 'Amiri', serif;
-      font-size: calc(1.36rem * var(--slide-scale));
+      font-size: calc(1.42rem * var(--slide-scale));
       font-weight: 700;
       color: var(--blue-deep);
-      line-height: 1.3;
-      padding-bottom: 7px;
+      line-height: 1.32;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--line-light);
     }
 
     .card-sub {
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       color: var(--ink-secondary);
     }
 
     .card-content {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
     }
 
     .card-text {
-      line-height: 1.55;
+      line-height: 1.62;
       color: var(--ink-primary);
     }
 
     .note-strip {
       font-family: 'Amiri', serif;
-      font-size: calc(1.03rem * var(--slide-scale));
+      font-size: calc(1.06rem * var(--slide-scale));
       background: var(--bg-tint);
       border-right: 3px solid var(--blue-vivid);
-      padding: 8px 12px;
+      padding: 9px 13px;
       border-radius: 9px;
       color: var(--blue-deep);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     .note-source {
       display: block;
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--blue-royal);
       margin-top: 3px;
@@ -300,28 +306,68 @@
     .rect-stack {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .rect-row {
       background: var(--bg-paper);
       border: 1px solid var(--line-light);
       border-radius: 10px;
-      padding: 8px 11px;
-      line-height: 1.48;
+      padding: 9px 12px;
+      line-height: 1.52;
     }
 
     .rect-row strong {
       color: var(--blue-royal);
     }
 
-    .stage-footer {
-      width: 100%;
-      max-width: 520px;
+    /* صندوق تفاعلي داخل الشريحة لزيادة المتعة والنقاش الحي */
+    .interactive-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-blue);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .interactive-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .interactive-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+    }
+
+    .interactive-answer {
+      font-size: 0.85rem;
+      color: var(--blue-deep);
+      background: var(--bg-tint);
+      border-radius: 8px;
+      padding: 8px 11px;
+      border-right: 3px solid var(--blue-azure);
+      display: none;
+    }
+
+    .interactive-answer.show {
+      display: block;
+    }
+
+    .stage-footer {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
     }
 
     .dots-wrap {
@@ -342,70 +388,8 @@
     }
 
     .dot.active {
-      width: 20px;
+      width: 22px;
       background: var(--blue-vivid);
-    }
-
-    /* لوحة البصيرة السفلية أسفل الشريحة */
-    .stage-aside {
-      width: 100%;
-      max-width: 520px;
-      background: var(--bg-pure);
-      border: 1px solid var(--line-blue);
-      border-radius: 14px;
-      padding: 12px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 10px 24px rgba(10, 70, 153, 0.06);
-    }
-
-    .aside-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--blue-royal);
-    }
-
-    .aside-quote {
-      font-family: 'Amiri', serif;
-      font-size: 1.02rem;
-      color: var(--blue-deep);
-      background: var(--bg-tint);
-      padding: 8px 12px;
-      border-radius: 9px;
-      border-right: 3px solid var(--blue-vivid);
-    }
-
-    .aside-insight {
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      background: var(--bg-paper);
-      border: 1px dashed var(--line-blue);
-      border-radius: 8px;
-      padding: 7px 11px;
-    }
-
-    .aside-insight strong {
-      color: var(--blue-royal);
-    }
-
-    .aside-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .aside-chip {
-      font-size: 0.73rem;
-      color: var(--blue-deep);
-      background: var(--bg-azurite);
-      border: 1px solid var(--line-blue);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
     }
 
     /* النسخة الأكاديمية والفهرس غير الثابت */
@@ -635,8 +619,8 @@
       }
 
       .rect-card {
-        aspect-ratio: auto;
-        max-height: 74vh;
+        min-height: 390px;
+        max-height: 76vh;
       }
     }
 
@@ -699,20 +683,6 @@
       <div id="dotsWrap" class="dots-wrap"></div>
       <button class="btn" type="button" onclick="nextSlide()">التالي</button>
     </div>
-
-    <aside class="stage-aside" aria-label="ملخص وتأمل المحاضرة">
-      <div class="aside-head">
-        <span>مفتاح المحاضرة</span>
-        <span>جامعة المغتربين • الثقافة الإسلامية</span>
-      </div>
-      <div id="asideQuote" class="aside-quote"></div>
-      <div id="asideInsight" class="aside-insight"></div>
-      <div class="aside-chips">
-        <span class="aside-chip">جمال محمد يس (برنجي)</span>
-        <span class="aside-chip">توازن الفطرة والعقل</span>
-        <span class="aside-chip">إرادة واختيار واعٍ</span>
-      </div>
-    </aside>
   </section>
 
   <main id="academicLayout" class="academic-layout hidden" aria-label="النص الأكاديمي الكامل">
@@ -920,7 +890,11 @@
         texts: [
           "لماذا يقدم الإنسان أحياناً على سلوك يدرك أنه غير صائب، ولماذا تتكرر عادات يعرف أثرها؟",
           "الإنسان كيان متكامل يجمع بين العقل المميّز، والنفس الراغبة، والضمير المحاسب، والإرادة الموجهة."
-        ]
+        ],
+        spark: {
+          q: "اختبر نفسك في القاعة: أين يبدأ الصراع غالباً؟",
+          a: "عندما تتعارض لذة اللحظة أو عادة مريحة مع هدف بعيد المدى أو قيمة تعرف صحتها."
+        }
       },
       {
         kicker: "الشريحة 2 • الشهوة",
@@ -933,6 +907,10 @@
         note: {
           body: "إشارة قرآنية إلى ميل النفوس للمحاب الدنيوية وتفاوت الناس في ضبطها",
           ref: "[آل عمران] — المنهج الإسلامي يهذب الرغبة وينظمها ولا يلغي الفطرة."
+        },
+        spark: {
+          q: "هل المطلوب قتل الرغبة أم توجيهها؟",
+          a: "توجيهها وتهذيبها؛ لأن الرغبة طاقة دافعة متى انضبطت صارت عوناً على البناء."
         }
       },
       {
@@ -943,7 +921,11 @@
         texts: [
           "قد يدرك المرء أثر التسويف أو الغضب ومع ذلك يقع فيه؛ لأن هناك فرقاً بين المعرفة والقناعة والإرادة.",
           "المعرفة توضح الطريق، والإرادة هي التي تدفع للعمل والثبات."
-        ]
+        ],
+        spark: {
+          q: "ما الحلقة المفقودة بين «أعرف أنه خطأ» و«أتوقف عنه»؟",
+          a: "الإرادة العملية المستمرة التي تحوّل الفكرة الواضحة إلى قرار ثابت وقت الاختبار."
+        }
       },
       {
         kicker: "الشريحة 4 • النفس (1)",
@@ -956,7 +938,11 @@
         },
         texts: [
           "تميل بصاحبها إلى تلبية الرغبات الفورية دون مراعاة الضوابط أو العواقب."
-        ]
+        ],
+        spark: {
+          q: "كيف نكتشف صوت «الأمارة بالسوء» مبكراً؟",
+          a: "حين تبرّر الخطأ السريع وتهوّن من عاقبته وتستعجل الإشباع دون تفكير."
+        }
       },
       {
         kicker: "الشريحة 5 • النفس (2 و3)",
@@ -970,7 +956,11 @@
         rows: [
           { k: "النفس اللوامة:", v: "تراجع وتلوم على الأخطاء وتبعث الندم ومحاسبة الذات." },
           { k: "النفس المطمئنة:", v: "مقام الطمأنينة والرضا والإيمان والسكينة." }
-        ]
+        ],
+        spark: {
+          q: "ما العلاقة بين اللوامة والمطمئنة؟",
+          a: "اللوّامة توقظ الضمير وتُصلح المسار، ومع الاستقامة والذكر يرتقي القلب إلى الطمأنينة."
+        }
       },
       {
         kicker: "الشريحة 6 • الحرية",
@@ -983,7 +973,11 @@
         },
         texts: [
           "من يعجز عن مقاومة عادة ضارة أو انفعال حاد ليس حراً؛ الحرية الحقيقية هي القدرة على الاختيار الواعي."
-        ]
+        ],
+        spark: {
+          q: "متى يكون الإنسان أسيراً وهو يظن نفسه حراً؟",
+          a: "حين يظن أن اتباع كل رغبة حرية، بينما هو في الحقيقة منقاد لعادة أو انفعال يحكمه."
+        }
       },
       {
         kicker: "الشريحة 7 • مقارنات",
@@ -994,7 +988,11 @@
           { k: "أحوال النفس الثلاثة:", v: "أمارة بالسوء (اندفاع) ← لوّامة (ندم ومراجعة) ← مطمئنة (سكينة ورضا)." },
           { k: "المعرفة vs الإرادة:", v: "المعرفة تبصّر بالطريق، والإرادة تنفّذ القرار." },
           { k: "الحرية vs الهوى:", v: "الحرية قدرة اختيار؛ الهوى انقياد أعمى." }
-        ]
+        ],
+        spark: {
+          q: "لماذا نحتاج هذه المقارنات أثناء المذاكرة؟",
+          a: "لأن التفرقة الواضحة بين المفاهيم تمنع الخلط وتجعل الفكرة حاضرة في التطبيق."
+        }
       },
       {
         kicker: "الشريحة 8 • العلاج النبوي",
@@ -1007,7 +1005,11 @@
         },
         texts: [
           "الصلاة، الصيام، الذكر، التوبة، ومحاسبة النفس وسائل عملية لتربية الداخل."
-        ]
+        ],
+        spark: {
+          q: "كيف نبدأ عملياً اليوم؟",
+          a: "بوقفة صادقة آخر اليوم لمحاسبة النفس وتصحيح مسار الغد دون تأجيل."
+        }
       },
       {
         kicker: "الشريحة 9 • الخاتمة",
@@ -1017,7 +1019,11 @@
         texts: [
           "تتضح المعركة في الدراسة والعلاقات والصدق والأمانة. سؤال الختام: ما الذي يوجّه اختياراتك فعلياً؟",
           "أعظم إنجاز هو غلبة الإنسان على هواه بتوازن الفطرة والعقل والإيمان والإرادة."
-        ]
+        ],
+        spark: {
+          q: "جملة ختامية للنقاش مع الزملاء:",
+          a: "قوتك الحقيقية تظهر حين تملك زمام نفسك أمام المغريات والانفعالات."
+        }
       },
       {
         kicker: "الشريحة 10 • النقاش والمراجع",
@@ -1027,34 +1033,12 @@
         rows: [
           { k: "أسئلة النقاش (5):", v: "إشباع الرغبات • الخطأ مع العلم • معنى الحرية • دلالة الندم • كفاية العقل وحده." },
           { k: "المراجع:", v: "القرآن الكريم • الغزالي (إحياء علوم الدين) • ابن القيم (مدارج السالكين) • سنن الترمذي." }
-        ]
+        ],
+        spark: {
+          q: "مفتاح فتح النقاش مع الحضور:",
+          a: "اطرح سؤالاً واحداً واقعياً من حياة الطلاب واترك المجال للمقارنة الهادئة."
+        }
       }
-    ];
-
-    const quotes = [
-      "«الإنسان يبني ذاته حين يوازن بين رغبته وعقله وإرادته.»",
-      "«تهذيب الرغبة لا يعني إلغاءها، بل توجيهها في مسارها الصحيح.»",
-      "«المعرفة تنير الطريق، والإرادة تثبت الخطوة وتصنع السلوك.»",
-      "«النفس الأمارة تدفع نحو العاجل، والوعي يوقفها عند العاقبة.»",
-      "«بين يقظة النفس اللوامة وسكينة المطمئنة يرتقي الإنسان.»",
-      "«الحرية الحقيقية قدرة على الاختيار الواعي لا انقياد للهوى.»",
-      "«الفارق الجوهري يظهر في لحظة الاختبار بين العلم والعمل.»",
-      "«محاسبة النفس والعمل الصالح زاد الثبات أمام تقلبات الهوى.»",
-      "«أعظم انتصار للإنسان هو أن يملك زمام نفسه بإرادته.»",
-      "«بالحوار الهادف والمراجعة المستمرة تتضح معالم البصيرة.»"
-    ];
-
-    const insights = [
-      "تأمل في الفجوة بين ما تعرفه وما تفعله فعلاً.",
-      "الرغبة طاقة حيوية؛ الانضباط يحولها إلى بناء لا استنزاف.",
-      "العلم بلا إرادة يبقى فكرة؛ والإرادة تثمر بالاستمرارية.",
-      "انتبه لاندفاع اللحظة قبل أن يتحول إلى عادة يصعب ردها.",
-      "اللوم الذاتي البنّاء خطوة أولى نحو طمأنينة القلب.",
-      "السيادة الحقيقية تبدأ من داخل النفس لا من فرضها على غيرك.",
-      "التمييز الدقيق بين المفاهيم يعمّق الفهم ويعزز الحجة.",
-      "العبادة والمحاسبة اليومية صيانة مستمرة للقلب والفكر.",
-      "الغاية الكبرى هي الثبات على القيم حين تتزاحم المغريات.",
-      "النقاش الواعي يفتح زوايا جديدة ويختم المحاضرة بأثر حي."
     ];
 
     let idx = 0;
@@ -1068,12 +1052,15 @@
       document.getElementById("progressValue").style.width = `${((idx + 1) / deck.length) * 100}%`;
 
       let markup = `
-        <div class="card-top-meta">
-          <span class="card-kicker">${item.kicker}</span>
-          <span class="card-code">${item.code}</span>
+        <div>
+          <div class="card-top-meta">
+            <span class="card-kicker">${item.kicker}</span>
+            <span class="card-code">${item.code}</span>
+          </div>
+          <h2 class="card-heading">${item.title}</h2>
+          ${item.subtitle ? `<div class="card-sub">${item.subtitle}</div>` : ""}
         </div>
-        <h2 class="card-heading">${item.title}</h2>
-        ${item.subtitle ? `<div class="card-sub">${item.subtitle}</div>` : ""}
+
         <div class="card-content">
       `;
 
@@ -1101,10 +1088,28 @@
       }
 
       markup += `</div>`;
+
+      if (item.spark) {
+        markup += `
+          <div class="interactive-box">
+            <div class="interactive-top">
+              <span class="interactive-label">${item.spark.q}</span>
+              <button class="btn btn-ghost" type="button" onclick="toggleSpark()">إظهار الخلاصة</button>
+            </div>
+            <div id="sparkAnswer" class="interactive-answer">${item.spark.a}</div>
+          </div>
+        `;
+      }
+
       card.innerHTML = markup;
-      document.getElementById("asideQuote").textContent = quotes[idx];
-      document.getElementById("asideInsight").innerHTML = `<strong>وقفة تأمل:</strong> ${insights[idx]}`;
       drawDots();
+    }
+
+    function toggleSpark() {
+      const box = document.getElementById("sparkAnswer");
+      if (box) {
+        box.classList.toggle("show");
+      }
     }
 
     function drawDots() {
