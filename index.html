@@ -285,6 +285,53 @@
       background: var(--blue-vivid);
     }
 
+    .stage-aside {
+      width: 100%;
+      max-width: 490px;
+      background: var(--bg-pure);
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(12, 77, 162, 0.05);
+    }
+
+    .aside-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+    }
+
+    .aside-quote {
+      font-family: 'Amiri', serif;
+      font-size: 0.98rem;
+      color: var(--blue-deep);
+      background: var(--bg-tint);
+      padding: 7px 11px;
+      border-radius: 8px;
+      border-right: 3px solid var(--blue-vivid);
+    }
+
+    .aside-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .aside-chip {
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      background: var(--bg-paper);
+      border: 1px solid var(--line-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
     .academic-layout {
       max-width: 1140px;
       margin: 0 auto;
@@ -559,6 +606,19 @@
       <div id="dotsWrap" class="dots-wrap"></div>
       <button class="btn" type="button" onclick="nextSlide()">التالي</button>
     </div>
+
+    <aside class="stage-aside" aria-label="ملخص وتأمل المحاضرة">
+      <div class="aside-head">
+        <span>مفتاح المحاضرة</span>
+        <span>الثقافة الإسلامية • جامعة المغتربين</span>
+      </div>
+      <div id="asideQuote" class="aside-quote"></div>
+      <div class="aside-chips">
+        <span class="aside-chip">جمال محمد يس (برنجي)</span>
+        <span class="aside-chip">توازن الفطرة والعقل</span>
+        <span class="aside-chip">إرادة واختيار واعٍ</span>
+      </div>
+    </aside>
   </section>
 
   <main id="academicLayout" class="academic-layout hidden" aria-label="النص الأكاديمي الكامل">
@@ -866,6 +926,19 @@
       }
     ];
 
+    const quotes = [
+      "«الإنسان يبني ذاته حين يوازن بين رغبته وعقله وإرادته.»",
+      "«تهذيب الرغبة لا يعني إلغاءها، بل توجيهها في مسارها الصحيح.»",
+      "«المعرفة تنير الطريق، والإرادة تثبت الخطوة وتصنع السلوك.»",
+      "«النفس الأمارة تدفع نحو العاجل، والوعي يوقفها عند العاقبة.»",
+      "«بين يقظة النفس اللوامة وسكينة المطمئنة يرتقي الإنسان.»",
+      "«الحرية الحقيقية قدرة على الاختيار الواعي لا انقياد للهوى.»",
+      "«الفارق الجوهري يظهر في لحظة الاختبار بين العلم والعمل.»",
+      "«محاسبة النفس والعمل الصالح زاد الثبات أمام تقلبات الهوى.»",
+      "«أعظم انتصار للإنسان هو أن يملك زمام نفسه بإرادته.»",
+      "«بالحوار الهادف والمراجعة المستمرة تتضح معالم البصيرة.»"
+    ];
+
     let idx = 0;
     let scale = 1;
 
@@ -908,6 +981,7 @@
 
       markup += `</div>`;
       card.innerHTML = markup;
+      document.getElementById("asideQuote").textContent = quotes[idx];
       drawDots();
     }
 
