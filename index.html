@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الإنسان بين الشهوة والعقل — إعداد الطالب: جمال محمد يس (برنجي)</title>
+  <title>الإنسان بين الشهوة والعقل — جامعة المغتربين | جمال محمد يس (برنجي)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -11,15 +11,17 @@
     :root {
       --bg-pure: #ffffff;
       --bg-paper: #fafbfd;
-      --bg-tint: #f2f6fc;
-      --ink-primary: #0f1e36;
-      --ink-secondary: #4a5b75;
-      --blue-royal: #0c4da2;
-      --blue-vivid: #1668d8;
-      --blue-deep: #08336e;
-      --blue-mist: rgba(22, 104, 216, 0.08);
-      --line-light: #e2e8f2;
-      --line-blue: rgba(12, 77, 162, 0.22);
+      --bg-tint: #f1f6fd;
+      --bg-azurite: #e6effb;
+      --ink-primary: #0b192e;
+      --ink-secondary: #485b78;
+      --blue-royal: #0a4699;
+      --blue-vivid: #1565d8;
+      --blue-azure: #2579eb;
+      --blue-deep: #062b5e;
+      --blue-mist: rgba(21, 101, 216, 0.08);
+      --line-light: #dfe7f3;
+      --line-blue: rgba(10, 70, 153, 0.24);
       --slide-scale: 1;
     }
 
@@ -38,38 +40,74 @@
       background-color: var(--bg-pure);
       color: var(--ink-primary);
       min-height: 100vh;
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(21, 101, 216, 0.05) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(10, 70, 153, 0.04) 0%, transparent 36%);
     }
 
+    /* مقدمة غير مثبتة تتحرك طبيعياً فوق الصفحة */
     .topbar {
       position: static;
       background: var(--bg-pure);
       border-bottom: 1px solid var(--line-light);
-      padding: 10px 20px;
+      padding: 16px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .invocation-stack {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line-blue);
+    }
+
+    .basmala-top {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--blue-vivid);
+      line-height: 1.45;
+    }
+
+    .uni-top {
+      font-family: 'Amiri', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-main {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-group {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .brand-title {
       font-family: 'Amiri', serif;
-      font-size: 1.25rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--blue-deep);
       letter-spacing: -0.2px;
     }
 
     .brand-meta {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--ink-secondary);
     }
 
@@ -112,17 +150,17 @@
       background: linear-gradient(135deg, var(--blue-royal), var(--blue-vivid));
       color: #ffffff;
       border-color: var(--blue-royal);
-      box-shadow: 0 4px 12px rgba(22, 104, 216, 0.2);
+      box-shadow: 0 4px 12px rgba(21, 101, 216, 0.22);
     }
 
+    /* منصة العرض المستطيل التجريدي */
     .slides-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 14px 26px;
-      gap: 10px;
-      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
-      min-height: calc(100vh - 60px);
+      padding: 18px 14px 32px;
+      gap: 11px;
+      min-height: calc(100vh - 120px);
     }
 
     .slides-stage.hidden {
@@ -131,7 +169,7 @@
 
     .stage-header {
       width: 100%;
-      max-width: 490px;
+      max-width: 520px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -144,14 +182,15 @@
       color: var(--blue-royal);
       font-weight: 700;
       background: var(--blue-mist);
-      padding: 2px 9px;
+      border: 1px solid var(--line-blue);
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
     .progress-bar {
       width: 100%;
-      max-width: 490px;
-      height: 3px;
+      max-width: 520px;
+      height: 4px;
       background: var(--line-light);
       border-radius: 999px;
       overflow: hidden;
@@ -160,48 +199,70 @@
     .progress-value {
       height: 100%;
       width: 10%;
-      background: linear-gradient(90deg, var(--blue-royal), var(--blue-vivid));
+      background: linear-gradient(90deg, var(--blue-deep), var(--blue-vivid), var(--blue-azure));
       transition: width 0.25s ease;
     }
 
+    /* بطاقة مستطيلة معمارية غير تقليدية */
     .rect-card {
+      position: relative;
       width: 100%;
-      max-width: 490px;
+      max-width: 520px;
       aspect-ratio: 4 / 5;
       max-height: 70vh;
       overflow-y: auto;
       background: var(--bg-pure);
       border: 1px solid var(--line-blue);
-      border-top: 4px solid var(--blue-vivid);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: 0 14px 32px rgba(12, 77, 162, 0.08);
+      border-right: 5px solid var(--blue-royal);
+      border-top: 3px solid var(--blue-vivid);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow:
+        0 18px 38px rgba(6, 43, 94, 0.08),
+        inset 0 0 0 1px rgba(21, 101, 216, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      gap: 9px;
+      font-size: calc(0.89rem * var(--slide-scale));
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      font-size: calc(0.88rem * var(--slide-scale));
     }
 
     .card-kicker {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--blue-vivid);
       letter-spacing: 0.2px;
     }
 
+    .card-code {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+      background: var(--bg-tint);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line-light);
+    }
+
     .card-heading {
       font-family: 'Amiri', serif;
-      font-size: calc(1.32rem * var(--slide-scale));
+      font-size: calc(1.36rem * var(--slide-scale));
       font-weight: 700;
       color: var(--blue-deep);
       line-height: 1.3;
-      padding-bottom: 6px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--line-light);
     }
 
     .card-sub {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: var(--ink-secondary);
     }
 
@@ -212,17 +273,17 @@
     }
 
     .card-text {
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--ink-primary);
     }
 
     .note-strip {
       font-family: 'Amiri', serif;
-      font-size: calc(1.02rem * var(--slide-scale));
+      font-size: calc(1.03rem * var(--slide-scale));
       background: var(--bg-tint);
       border-right: 3px solid var(--blue-vivid);
-      padding: 8px 11px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
       color: var(--blue-deep);
       line-height: 1.55;
     }
@@ -245,9 +306,9 @@
     .rect-row {
       background: var(--bg-paper);
       border: 1px solid var(--line-light);
-      border-radius: 9px;
-      padding: 7px 10px;
-      line-height: 1.45;
+      border-radius: 10px;
+      padding: 8px 11px;
+      line-height: 1.48;
     }
 
     .rect-row strong {
@@ -256,7 +317,7 @@
 
     .stage-footer {
       width: 100%;
-      max-width: 490px;
+      max-width: 520px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -285,17 +346,18 @@
       background: var(--blue-vivid);
     }
 
+    /* لوحة البصيرة السفلية أسفل الشريحة */
     .stage-aside {
       width: 100%;
-      max-width: 490px;
+      max-width: 520px;
       background: var(--bg-pure);
-      border: 1px solid var(--line-light);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border: 1px solid var(--line-blue);
+      border-radius: 14px;
+      padding: 12px 15px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 6px 18px rgba(12, 77, 162, 0.05);
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(10, 70, 153, 0.06);
     }
 
     .aside-head {
@@ -309,12 +371,25 @@
 
     .aside-quote {
       font-family: 'Amiri', serif;
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: var(--blue-deep);
       background: var(--bg-tint);
-      padding: 7px 11px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
       border-right: 3px solid var(--blue-vivid);
+    }
+
+    .aside-insight {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      background: var(--bg-paper);
+      border: 1px dashed var(--line-blue);
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
+
+    .aside-insight strong {
+      color: var(--blue-royal);
     }
 
     .aside-chips {
@@ -325,19 +400,21 @@
 
     .aside-chip {
       font-size: 0.73rem;
-      color: var(--ink-secondary);
-      background: var(--bg-paper);
-      border: 1px solid var(--line-light);
-      padding: 3px 9px;
+      color: var(--blue-deep);
+      background: var(--bg-azurite);
+      border: 1px solid var(--line-blue);
+      padding: 3px 10px;
       border-radius: 999px;
+      font-weight: 600;
     }
 
+    /* النسخة الأكاديمية والفهرس غير الثابت */
     .academic-layout {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 26px 18px 64px;
+      padding: 28px 18px 68px;
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 270px 1fr;
       gap: 24px;
       align-items: start;
     }
@@ -349,15 +426,15 @@
     .index-panel {
       position: static;
       background: var(--bg-pure);
-      border: 1px solid var(--line-light);
+      border: 1px solid var(--line-blue);
       border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 8px 24px rgba(15, 30, 54, 0.04);
+      box-shadow: 0 8px 24px rgba(11, 25, 46, 0.04);
     }
 
     .index-title {
       font-family: 'Amiri', serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--blue-deep);
       padding-bottom: 8px;
@@ -390,11 +467,11 @@
 
     .paper-sheet {
       background: var(--bg-pure);
-      border: 1px solid var(--line-light);
+      border: 1px solid var(--line-blue);
       border-top: 4px solid var(--blue-royal);
       border-radius: 16px;
-      padding: 30px 28px;
-      box-shadow: 0 12px 32px rgba(15, 30, 54, 0.05);
+      padding: 32px 28px;
+      box-shadow: 0 14px 34px rgba(11, 25, 46, 0.05);
     }
 
     .paper-head {
@@ -406,14 +483,23 @@
 
     .basmala {
       font-family: 'Amiri', serif;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
+      font-weight: 700;
       color: var(--blue-vivid);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .uni-subhead {
+      font-family: 'Amiri', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+      margin-bottom: 8px;
     }
 
     .paper-title {
       font-family: 'Amiri', serif;
-      font-size: 2.05rem;
+      font-size: 2.1rem;
       font-weight: 700;
       color: var(--blue-deep);
       line-height: 1.3;
@@ -450,7 +536,7 @@
 
     .sec-h2 {
       font-family: 'Amiri', serif;
-      font-size: 1.48rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--blue-deep);
       margin-bottom: 10px;
@@ -571,21 +657,28 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-group">
-      <div class="brand-title">الإنسان بين الشهوة والعقل</div>
-      <div class="brand-meta">إعداد الطالب: جمال محمد يس (برنجي) — مادة الثقافة الإسلامية | جامعة المغتربين</div>
+    <div class="invocation-stack">
+      <div class="basmala-top">بسم الله الرحمن الرحيم</div>
+      <div class="uni-top">جامعة المغتربين</div>
     </div>
 
-    <div class="controls-row">
-      <div class="seg-group" role="tablist" aria-label="وضع العرض">
-        <button id="tabSlides" class="btn active" type="button" onclick="setMode('slides')">عرض مستطيل مضغوط</button>
-        <button id="tabAcademic" class="btn" type="button" onclick="setMode('academic')">النص الأكاديمي والفهرس</button>
+    <div class="topbar-main">
+      <div class="brand-group">
+        <div class="brand-title">الإنسان بين الشهوة والعقل</div>
+        <div class="brand-meta">إعداد الطالب: جمال محمد يس (برنجي) — مادة الثقافة الإسلامية | جامعة المغتربين</div>
       </div>
 
-      <div class="seg-group">
-        <button class="btn" type="button" onclick="changeFont(-0.08)">خط -</button>
-        <button class="btn" type="button" onclick="changeFont(0.08)">خط +</button>
-        <button class="btn" type="button" onclick="window.print()">طباعة</button>
+      <div class="controls-row">
+        <div class="seg-group" role="tablist" aria-label="وضع العرض">
+          <button id="tabSlides" class="btn active" type="button" onclick="setMode('slides')">عرض مستطيل مضغوط</button>
+          <button id="tabAcademic" class="btn" type="button" onclick="setMode('academic')">النص الأكاديمي والفهرس</button>
+        </div>
+
+        <div class="seg-group">
+          <button class="btn" type="button" onclick="changeFont(-0.08)">خط -</button>
+          <button class="btn" type="button" onclick="changeFont(0.08)">خط +</button>
+          <button class="btn" type="button" onclick="window.print()">طباعة</button>
+        </div>
       </div>
     </div>
   </header>
@@ -610,9 +703,10 @@
     <aside class="stage-aside" aria-label="ملخص وتأمل المحاضرة">
       <div class="aside-head">
         <span>مفتاح المحاضرة</span>
-        <span>الثقافة الإسلامية • جامعة المغتربين</span>
+        <span>جامعة المغتربين • الثقافة الإسلامية</span>
       </div>
       <div id="asideQuote" class="aside-quote"></div>
+      <div id="asideInsight" class="aside-insight"></div>
       <div class="aside-chips">
         <span class="aside-chip">جمال محمد يس (برنجي)</span>
         <span class="aside-chip">توازن الفطرة والعقل</span>
@@ -641,6 +735,7 @@
     <div class="paper-sheet">
       <div class="paper-head">
         <div class="basmala">بسم الله الرحمن الرحيم</div>
+        <div class="uni-subhead">جامعة المغتربين</div>
         <h1 class="paper-title">الإنسان بين الشهوة والعقل</h1>
         <p class="paper-subtitle">معركة الإنسان مع نفسه: بين الرغبة والضمير والإرادة — محاضرة في مادة الثقافة الإسلامية</p>
         <div class="author-tag">إعداد الطالب: جمال محمد يس (برنجي)</div>
@@ -818,9 +913,10 @@
     const deck = [
       {
         kicker: "الشريحة 1 • المقدمة",
+        code: "محور 01 / 10",
         topic: "المقدمة – من هو الإنسان؟",
         title: "الإنسان بين الشهوة والعقل",
-        subtitle: "إعداد الطالب: جمال محمد يس (برنجي) — مادة الثقافة الإسلامية",
+        subtitle: "إعداد الطالب: جمال محمد يس (برنجي) — مادة الثقافة الإسلامية | جامعة المغتربين",
         texts: [
           "لماذا يقدم الإنسان أحياناً على سلوك يدرك أنه غير صائب، ولماذا تتكرر عادات يعرف أثرها؟",
           "الإنسان كيان متكامل يجمع بين العقل المميّز، والنفس الراغبة، والضمير المحاسب، والإرادة الموجهة."
@@ -828,6 +924,7 @@
       },
       {
         kicker: "الشريحة 2 • الشهوة",
+        code: "محور 02 / 10",
         topic: "الشهوة – هل الرغبة عيب؟",
         title: "الشهوة: دافع فطري أم قيد؟",
         texts: [
@@ -840,6 +937,7 @@
       },
       {
         kicker: "الشريحة 3 • العقل والإرادة",
+        code: "محور 03 / 10",
         topic: "العقل – المعرفة والإرادة",
         title: "لماذا لا نطبق دائماً ما نعرف أنه صحيح؟",
         texts: [
@@ -849,6 +947,7 @@
       },
       {
         kicker: "الشريحة 4 • النفس (1)",
+        code: "محور 04 / 10",
         topic: "أحوال النفس في القرآن",
         title: "1. النفس الأمارة بالسوء",
         note: {
@@ -861,6 +960,7 @@
       },
       {
         kicker: "الشريحة 5 • النفس (2 و3)",
+        code: "محور 05 / 10",
         topic: "أحوال النفس في القرآن",
         title: "2. اللوامة و3. المطمئنة",
         note: {
@@ -874,6 +974,7 @@
       },
       {
         kicker: "الشريحة 6 • الحرية",
+        code: "محور 06 / 10",
         topic: "الحرية – هل أنت فعلاً حر؟",
         title: "الحرية الحقيقية وضبط الهوى",
         note: {
@@ -886,6 +987,7 @@
       },
       {
         kicker: "الشريحة 7 • مقارنات",
+        code: "محور 07 / 10",
         topic: "مقارنات تحليلية",
         title: "موازنات سريعة في المحاضرة",
         rows: [
@@ -896,6 +998,7 @@
       },
       {
         kicker: "الشريحة 8 • العلاج النبوي",
+        code: "محور 08 / 10",
         topic: "علاج الصراع الداخلي",
         title: "وسائل تزكية النفس والهدي النبوي",
         note: {
@@ -908,6 +1011,7 @@
       },
       {
         kicker: "الشريحة 9 • الخاتمة",
+        code: "محور 09 / 10",
         topic: "الخاتمة – المعركة الحقيقية",
         title: "غلبة الإنسان على هواه",
         texts: [
@@ -917,6 +1021,7 @@
       },
       {
         kicker: "الشريحة 10 • النقاش والمراجع",
+        code: "محور 10 / 10",
         topic: "أسئلة النقاش والمراجع",
         title: "أسئلة النقاش والمراجع العلمية",
         rows: [
@@ -939,6 +1044,19 @@
       "«بالحوار الهادف والمراجعة المستمرة تتضح معالم البصيرة.»"
     ];
 
+    const insights = [
+      "تأمل في الفجوة بين ما تعرفه وما تفعله فعلاً.",
+      "الرغبة طاقة حيوية؛ الانضباط يحولها إلى بناء لا استنزاف.",
+      "العلم بلا إرادة يبقى فكرة؛ والإرادة تثمر بالاستمرارية.",
+      "انتبه لاندفاع اللحظة قبل أن يتحول إلى عادة يصعب ردها.",
+      "اللوم الذاتي البنّاء خطوة أولى نحو طمأنينة القلب.",
+      "السيادة الحقيقية تبدأ من داخل النفس لا من فرضها على غيرك.",
+      "التمييز الدقيق بين المفاهيم يعمّق الفهم ويعزز الحجة.",
+      "العبادة والمحاسبة اليومية صيانة مستمرة للقلب والفكر.",
+      "الغاية الكبرى هي الثبات على القيم حين تتزاحم المغريات.",
+      "النقاش الواعي يفتح زوايا جديدة ويختم المحاضرة بأثر حي."
+    ];
+
     let idx = 0;
     let scale = 1;
 
@@ -950,7 +1068,10 @@
       document.getElementById("progressValue").style.width = `${((idx + 1) / deck.length) * 100}%`;
 
       let markup = `
-        <span class="card-kicker">${item.kicker}</span>
+        <div class="card-top-meta">
+          <span class="card-kicker">${item.kicker}</span>
+          <span class="card-code">${item.code}</span>
+        </div>
         <h2 class="card-heading">${item.title}</h2>
         ${item.subtitle ? `<div class="card-sub">${item.subtitle}</div>` : ""}
         <div class="card-content">
@@ -982,6 +1103,7 @@
       markup += `</div>`;
       card.innerHTML = markup;
       document.getElementById("asideQuote").textContent = quotes[idx];
+      document.getElementById("asideInsight").innerHTML = `<strong>وقفة تأمل:</strong> ${insights[idx]}`;
       drawDots();
     }
 
